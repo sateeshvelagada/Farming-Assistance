@@ -1,0 +1,6 @@
+{
+  "name": "Farming Assistance Platform",
+  "description": "An agricultural assistance and connection platform for farmers, crop buyers, and fertilizer sellers with multi-language support and complete farming guidance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
