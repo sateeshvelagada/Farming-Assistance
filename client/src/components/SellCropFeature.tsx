@@ -191,12 +191,12 @@ export const SellCropFeature: React.FC<SellCropFeatureProps> = ({
   return (
     <div className="space-y-5 animate-fadeIn">
       {/* Top Header */}
-      <div className="bg-white rounded-2xl p-5 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+      <div className="bg-white rounded-2xl p-5 border border-[#e4dfd3] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
         <div>
-          <h2 className="text-xl sm:text-2xl font-black text-slate-900">
+          <h2 className="text-xl sm:text-2xl font-black text-[#1f2c27]">
             {isTe ? 'పంట అమ్మకాలు' : 'Sell Crops'}
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-[#68746f] mt-0.5">
             {isTe
               ? 'అడ్మిన్ కాన్ఫిగర్ చేసిన పంటను ఎంచుకోండి → ఆ పంటను కొనడానికి కొనుగోలుదారులు ప్రచురించిన ఆఫర్లు మరియు ఫోన్ నంబర్లు చూడండి.'
               : 'Select a crop to view active buyers who published buying offers and contact them directly.'}
@@ -204,8 +204,8 @@ export const SellCropFeature: React.FC<SellCropFeatureProps> = ({
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-xs font-bold px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 flex items-center gap-1.5">
-            <Sprout className="w-3.5 h-3.5 text-emerald-600" />
+          <span className="text-xs font-bold px-3 py-1.5 rounded-xl bg-[#eef6f0] text-[#255946] border border-[#c8decb] flex items-center gap-1.5">
+            <Sprout className="w-3.5 h-3.5 text-[#49a760]" />
             <span>
               {availableCrops.length} {isTe ? 'పంటలు అందుబాటులో ఉన్నాయి' : 'Crops Configured'}
             </span>
@@ -215,22 +215,22 @@ export const SellCropFeature: React.FC<SellCropFeatureProps> = ({
 
       {/* Success Toast */}
       {proposalSuccess && (
-        <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-950 space-y-2 animate-fadeIn shadow-xs">
+        <div className="p-4 rounded-xl bg-[#eef6f0] border border-[#49a760] text-[#173a2d] space-y-2 animate-fadeIn shadow-xs">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span className="font-extrabold text-xs sm:text-sm text-slate-900">
+              <CheckCircle2 className="w-4 h-4 text-[#49a760] shrink-0" />
+              <span className="font-extrabold text-xs sm:text-sm text-[#1f2c27]">
                 {isTe ? 'అమ్మకం ప్రతిపాదన పంపబడింది!' : 'Offer Proposal Sent to Buyer!'}
               </span>
             </div>
             <button
               onClick={() => setProposalSuccess(null)}
-              className="text-slate-400 hover:text-slate-600 font-bold text-xs"
+              className="text-[#8a948f] hover:text-[#68746f] font-bold text-xs"
             >
               ✕
             </button>
           </div>
-          <p className="text-xs text-slate-700">
+          <p className="text-xs text-[#255946]">
             {isTe
               ? `${proposalSuccess.buyerName} (${proposalSuccess.buyerPhone}) కు మీ పంట అమ్మకం ప్రతిపాదన నమోదయింది. వెంటనే కాల్ చేయండి:`
               : `Your offer for ${proposalSuccess.cropName} (${proposalSuccess.agreedQuantityQuintals} Qtl) is sent to ${proposalSuccess.buyerName}:`}
@@ -238,7 +238,7 @@ export const SellCropFeature: React.FC<SellCropFeatureProps> = ({
           <div className="flex items-center gap-2 pt-1">
             <a
               href={`tel:${proposalSuccess.buyerPhone}`}
-              className="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold text-xs flex items-center gap-1.5 shadow-xs"
+              className="px-3 py-1.5 rounded-lg bg-[#49a760] text-white font-bold text-xs flex items-center gap-1.5 shadow-xs"
             >
               <PhoneCall className="w-3.5 h-3.5" />
               <span>📞 {proposalSuccess.buyerPhone}</span>
@@ -249,9 +249,9 @@ export const SellCropFeature: React.FC<SellCropFeatureProps> = ({
               )}`}
               target="_blank"
               rel="noreferrer"
-              className="px-3 py-1.5 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-xs flex items-center gap-1 border border-emerald-300"
+              className="px-3 py-1.5 rounded-lg bg-[#e3f1e7] text-[#255946] font-bold text-xs flex items-center gap-1 border border-[#49a760]"
             >
-              <MessageSquare className="w-3.5 h-3.5 text-emerald-700" />
+              <MessageSquare className="w-3.5 h-3.5 text-[#255946]" />
               <span>💬 WhatsApp</span>
             </a>
           </div>
@@ -262,27 +262,27 @@ export const SellCropFeature: React.FC<SellCropFeatureProps> = ({
           VIEW 1: ALL CROPS SET BY ADMIN FOR SELLING
          ========================================================================= */}
       {!selectedCrop && (
-        <div className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 space-y-4 shadow-xs">
+        <div className="bg-white rounded-2xl p-5 sm:p-6 border border-[#e4dfd3] space-y-4 shadow-xs">
           {/* Search bar */}
           <div className="relative w-full sm:w-80">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#8a948f] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder={isTe ? 'పంట పేరు లేదా రకంతో వెతకండి...' : 'Search crop or variety...'}
               value={cropSearch}
               onChange={(e) => setCropSearch(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-900 placeholder:text-slate-400 outline-hidden focus:border-emerald-500 focus:bg-white"
+              className="w-full pl-9 pr-3 py-2 bg-[#f6f5f2] border border-[#e4dfd3] rounded-xl text-xs font-semibold text-[#1f2c27] placeholder:text-[#8a948f] outline-hidden focus:border-[#49a760] focus:bg-white"
             />
           </div>
 
           {/* Empty state if admin hasn't added any crops yet */}
           {availableCrops.length === 0 ? (
-            <div className="p-10 text-center bg-slate-50 rounded-2xl border border-dashed border-slate-300 space-y-2.5">
-              <Sprout className="w-12 h-12 text-slate-400 mx-auto" />
-              <h3 className="text-sm font-bold text-slate-800">
+            <div className="p-10 text-center bg-[#f6f5f2] rounded-2xl border border-dashed border-[#d3ccc0] space-y-2.5">
+              <Sprout className="w-12 h-12 text-[#8a948f] mx-auto" />
+              <h3 className="text-sm font-bold text-[#255946]">
                 {isTe ? 'అడ్మిన్ ఇంకా పంటలను కాన్ఫిగర్ చేయలేదు' : 'No Crops Configured by Admin Yet'}
               </h3>
-              <p className="text-xs text-slate-500 max-w-md mx-auto">
+              <p className="text-xs text-[#68746f] max-w-md mx-auto">
                 {isTe
                   ? 'అడ్మిన్ డాష్‌బోర్డ్ నుండి పంటలు, రకాలు మరియు మార్కెట్ రేట్లను సెట్ చేసిన తర్వాత మాత్రమే అవి ఇక్కడ కనిపిస్తాయి.'
                   : 'Crops configured by the Admin will appear here directly with market benchmark rates.'}
@@ -298,49 +298,49 @@ export const SellCropFeature: React.FC<SellCropFeatureProps> = ({
                   <button
                     key={crop.id}
                     onClick={() => setSelectedCropId(crop.id)}
-                    className="p-4 rounded-2xl border border-slate-200 bg-white hover:border-emerald-500 hover:shadow-md text-left transition-all flex flex-col justify-between cursor-pointer group"
+                    className="p-4 rounded-2xl border border-[#e4dfd3] bg-white hover:border-[#49a760] hover:shadow-md text-left transition-all flex flex-col justify-between cursor-pointer group"
                   >
                     <div>
                       <div className="flex items-start justify-between">
                         <span className="text-3xl block mb-2 transition-transform group-hover:scale-110">
                           {crop.icon || '🌾'}
                         </span>
-                        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 truncate max-w-[85px]">
+                        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#ece9e0] text-[#68746f] truncate max-w-[85px]">
                           {crop.district}
                         </span>
                       </div>
 
-                      <h4 className="font-extrabold text-xs sm:text-sm text-slate-900 leading-tight">
+                      <h4 className="font-extrabold text-xs sm:text-sm text-[#1f2c27] leading-tight">
                         {isTe ? crop.nameTe : crop.nameEn}
                       </h4>
-                      <p className="text-[11px] text-slate-500 font-semibold mt-0.5 truncate">
+                      <p className="text-[11px] text-[#68746f] font-semibold mt-0.5 truncate">
                         {crop.varietyName}
                       </p>
                     </div>
 
-                    <div className="mt-3.5 pt-2.5 border-t border-slate-100 space-y-2">
+                    <div className="mt-3.5 pt-2.5 border-t border-[#e4dfd3] space-y-2">
                       {/* Market Rate set by Admin */}
-                      <div className="bg-emerald-50/80 p-2 rounded-xl border border-emerald-100">
-                        <span className="text-[9px] font-bold text-emerald-800 uppercase block">
+                      <div className="bg-[#eef6f0] p-2 rounded-xl border border-[#dce8de]">
+                        <span className="text-[9px] font-bold text-[#255946] uppercase block">
                           {isTe ? 'మార్కెట్ రేటు:' : 'Market Rate:'}
                         </span>
-                        <span className="text-xs sm:text-sm font-black text-slate-900">
+                        <span className="text-xs sm:text-sm font-black text-[#1f2c27]">
                           ₹{crop.marketRatePerQuintal?.toLocaleString()}
                         </span>
-                        <span className="text-[10px] text-slate-500 font-medium ml-1">/ Qtl</span>
+                        <span className="text-[10px] text-[#68746f] font-medium ml-1">/ Qtl</span>
                       </div>
 
                       {/* Active Buyer count */}
                       <div className="flex items-center justify-between">
                         {count > 0 ? (
-                          <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 flex items-center gap-1">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
+                          <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-[#e3f1e7] text-[#255946] flex items-center gap-1">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#49a760] animate-pulse"></span>
                             <span>
                               {count} {isTe ? 'కొనుగోలుదారులు' : 'Buyers'}
                             </span>
                           </span>
                         ) : (
-                          <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-400">
+                          <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-[#ece9e0] text-[#8a948f]">
                             {isTe ? '0 ఆఫర్లు' : '0 Buyers'}
                           </span>
                         )}
@@ -360,11 +360,11 @@ export const SellCropFeature: React.FC<SellCropFeatureProps> = ({
       {selectedCrop && (
         <div className="space-y-4">
           {/* Header for Selected Crop */}
-          <div className="bg-white rounded-2xl p-5 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+          <div className="bg-white rounded-2xl p-5 border border-[#e4dfd3] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
             <div className="flex items-center gap-3">
               <button
                 onClick={() => setSelectedCropId(null)}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-emerald-700 bg-slate-100 hover:bg-emerald-50 px-3 py-2 rounded-xl transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#255946] hover:text-[#255946] bg-[#ece9e0] hover:bg-[#eef6f0] px-3 py-2 rounded-xl transition-all cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>{isTe ? 'అన్ని పంటలు' : 'All Crops'}</span>
@@ -373,20 +373,20 @@ export const SellCropFeature: React.FC<SellCropFeatureProps> = ({
               <div className="flex items-center gap-3">
                 <span className="text-3xl">{selectedCrop.icon || '🌾'}</span>
                 <div>
-                  <h3 className="text-lg sm:text-xl font-black text-slate-900">
+                  <h3 className="text-lg sm:text-xl font-black text-[#1f2c27]">
                     {isTe ? selectedCrop.nameTe : selectedCrop.nameEn}{' '}
-                    <span className="text-slate-500 font-semibold text-xs sm:text-sm">
+                    <span className="text-[#68746f] font-semibold text-xs sm:text-sm">
                       ({selectedCrop.varietyName})
                     </span>
                   </h3>
-                  <div className="flex items-center gap-3 text-xs text-slate-500 mt-0.5">
+                  <div className="flex items-center gap-3 text-xs text-[#68746f] mt-0.5">
                     <span>
                       {isTe ? 'లొకేషన్:' : 'District:'} <strong>{selectedCrop.district}</strong>
                     </span>
                     <span>•</span>
                     <span>
                       {isTe ? 'ప్రచురించిన కొనుగోలుదారులు:' : 'Active Published Buyers:'}{' '}
-                      <strong className="text-emerald-800 font-bold">{activeCropBuyers.length}</strong>
+                      <strong className="text-[#255946] font-bold">{activeCropBuyers.length}</strong>
                     </span>
                   </div>
                 </div>
@@ -394,27 +394,27 @@ export const SellCropFeature: React.FC<SellCropFeatureProps> = ({
             </div>
 
             {/* Market Rate Pill */}
-            <div className="bg-emerald-50 px-3.5 py-2 rounded-xl border border-emerald-200 text-xs">
-              <span className="text-[10px] text-emerald-800 font-bold uppercase block">
+            <div className="bg-[#eef6f0] px-3.5 py-2 rounded-xl border border-[#c8decb] text-xs">
+              <span className="text-[10px] text-[#255946] font-bold uppercase block">
                 {isTe ? 'మార్కెట్ రేటు:' : 'Market Benchmark Rate:'}
               </span>
-              <span className="text-base font-black text-slate-900">
+              <span className="text-base font-black text-[#1f2c27]">
                 ₹{selectedCrop.marketRatePerQuintal?.toLocaleString()}
               </span>
-              <span className="text-xs text-slate-600 font-medium ml-1">/ Quintal</span>
+              <span className="text-xs text-[#68746f] font-medium ml-1">/ Quintal</span>
             </div>
           </div>
 
           {/* List of Active Buyers or Clean Empty State */}
           {activeCropBuyers.length === 0 ? (
-            <div className="p-8 sm:p-12 text-center bg-white rounded-2xl border border-slate-200 space-y-3 shadow-xs">
+            <div className="p-8 sm:p-12 text-center bg-white rounded-2xl border border-[#e4dfd3] space-y-3 shadow-xs">
               <span className="text-4xl block">{selectedCrop.icon || '🌾'}</span>
-              <h4 className="text-base font-black text-slate-900">
+              <h4 className="text-base font-black text-[#1f2c27]">
                 {isTe
                   ? `ప్రస్తుతం ${selectedCrop.nameTe} కు కొనుగోలు ఆఫర్లు లేవు`
                   : `No active buyers have published buying offers for ${selectedCrop.nameEn} yet`}
               </h4>
-              <p className="text-xs text-slate-500 max-w-md mx-auto">
+              <p className="text-xs text-[#68746f] max-w-md mx-auto">
                 {isTe
                   ? 'కొనుగోలుదారులు ఎవరైనా కొనుగోలు ఆఫర్ పోస్ట్ చేసిన వెంటనే ఇక్కడ కనిపిస్తుంది.'
                   : 'As soon as a buyer posts a purchase requirement for this crop, it will appear here immediately.'}
@@ -422,7 +422,7 @@ export const SellCropFeature: React.FC<SellCropFeatureProps> = ({
               <div className="pt-2 flex items-center justify-center">
                 <button
                   onClick={() => setSelectedCropId(null)}
-                  className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs cursor-pointer flex items-center gap-1.5"
+                  className="px-4 py-2 rounded-xl bg-[#ece9e0] hover:bg-[#e4dfd3] text-[#255946] font-bold text-xs cursor-pointer flex items-center gap-1.5"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   <span>{isTe ? 'వేరే పంటను ఎంచుకోండి' : 'Choose Another Crop'}</span>
@@ -437,67 +437,67 @@ export const SellCropFeature: React.FC<SellCropFeatureProps> = ({
                 return (
                   <div
                     key={req.id}
-                    className="p-5 rounded-2xl border border-slate-200 bg-white hover:border-emerald-300 hover:shadow-md transition-all space-y-3 flex flex-col justify-between"
+                    className="p-5 rounded-2xl border border-[#e4dfd3] bg-white hover:border-[#49a760] hover:shadow-md transition-all space-y-3 flex flex-col justify-between"
                   >
                     <div className="space-y-3">
                       {/* Buyer Details */}
-                      <div className="flex items-start justify-between gap-2 pb-2.5 border-b border-slate-100">
+                      <div className="flex items-start justify-between gap-2 pb-2.5 border-b border-[#e4dfd3]">
                         <div>
-                          <div className="flex items-center gap-1.5 text-xs font-bold text-slate-900">
-                            <UserCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                          <div className="flex items-center gap-1.5 text-xs font-bold text-[#1f2c27]">
+                            <UserCheck className="w-4 h-4 text-[#49a760] shrink-0" />
                             <span>{req.buyerName}</span>
                           </div>
                           {req.buyerCompany && (
-                            <p className="text-[11px] text-slate-500 mt-0.5">
+                            <p className="text-[11px] text-[#68746f] mt-0.5">
                               {req.buyerCompany}
                             </p>
                           )}
                         </div>
 
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 flex items-center gap-1">
-                          <MapPin className="w-3 h-3 text-emerald-600 shrink-0" />
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#ece9e0] text-[#255946] flex items-center gap-1">
+                          <MapPin className="w-3 h-3 text-[#49a760] shrink-0" />
                           <span>{req.procurementDistrict || req.buyerLocation}</span>
                         </span>
                       </div>
 
                       {/* Published Crop & Variety */}
                       <div>
-                        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+                        <span className="text-[10px] font-bold text-[#8a948f] uppercase tracking-wider block">
                           {isTe ? 'పంట & రకం' : 'Demanded Crop & Variety'}
                         </span>
-                        <h4 className="font-extrabold text-sm text-slate-900">
+                        <h4 className="font-extrabold text-sm text-[#1f2c27]">
                           {isTe ? req.cropNameTe : req.cropNameEn}{' '}
-                          <span className="text-emerald-700 font-bold">({req.varietyName})</span>
+                          <span className="text-[#255946] font-bold">({req.varietyName})</span>
                         </h4>
                       </div>
 
                       {/* Rate and Quantity box */}
-                      <div className="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80 space-y-1">
+                      <div className="p-3.5 rounded-xl bg-[#eef6f0] border border-[#c8decb] space-y-1">
                         <div className="flex items-baseline justify-between">
-                          <span className="text-xs font-bold text-slate-600">
+                          <span className="text-xs font-bold text-[#68746f]">
                             {isTe ? 'ఆఫర్ చేసిన ధర:' : 'Offered Price:'}
                           </span>
-                          <span className="text-xl font-black text-slate-900">
+                          <span className="text-xl font-black text-[#1f2c27]">
                             ₹{req.offeredPricePerQuintal.toLocaleString()}{' '}
-                            <span className="text-xs font-medium text-slate-500">/ Qtl</span>
+                            <span className="text-xs font-medium text-[#68746f]">/ Qtl</span>
                           </span>
                         </div>
-                        <div className="flex items-center justify-between text-xs text-slate-600 pt-1 border-t border-emerald-100">
+                        <div className="flex items-center justify-between text-xs text-[#68746f] pt-1 border-t border-[#dce8de]">
                           <span>₹{req.offeredPricePerKg}/kg</span>
-                          <span className="font-bold text-emerald-800">
+                          <span className="font-bold text-[#255946]">
                             {isTe ? 'పరిమాణం:' : 'Quantity:'} {req.requiredQuantityQuintals} Qtl
                           </span>
                         </div>
-                        <div className="text-[11px] text-slate-500 pt-0.5">
+                        <div className="text-[11px] text-[#68746f] pt-0.5">
                           {isTe ? 'మొత్తం డీల్:' : 'Total Deal:'}{' '}
-                          <strong className="text-slate-800">₹{totalVal.toLocaleString()}</strong>
+                          <strong className="text-[#255946]">₹{totalVal.toLocaleString()}</strong>
                         </div>
                       </div>
 
                       {/* Quality specs / notes */}
                       {(req.qualitySpecsEn || req.qualitySpecsTe) && (
-                        <div className="text-[11px] text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
-                          <span className="font-bold text-slate-700 block mb-0.5">
+                        <div className="text-[11px] text-[#68746f] bg-[#f6f5f2] p-2.5 rounded-xl border border-[#e4dfd3]">
+                          <span className="font-bold text-[#255946] block mb-0.5">
                             {isTe ? 'నాణ్యత వివరాలు:' : 'Quality & Notes:'}
                           </span>
                           <p className="italic">"{isTe ? req.qualitySpecsTe : req.qualitySpecsEn}"</p>
@@ -505,18 +505,18 @@ export const SellCropFeature: React.FC<SellCropFeatureProps> = ({
                       )}
 
                       {/* Buyer Phone & Direct Contact */}
-                      <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                      <div className="p-3 rounded-xl bg-[#f6f5f2] border border-[#e4dfd3] space-y-2">
                         <div className="flex items-center justify-between text-xs">
-                          <span className="text-slate-500 font-medium">
+                          <span className="text-[#68746f] font-medium">
                             {isTe ? 'కొనుగోలుదారు ఫోన్:' : 'Buyer Phone:'}
                           </span>
-                          <span className="font-black text-slate-900">📞 {req.contactPhone}</span>
+                          <span className="font-black text-[#1f2c27]">📞 {req.contactPhone}</span>
                         </div>
 
                         <div className="flex items-center gap-2">
                           <a
                             href={`tel:${req.contactPhone}`}
-                            className="flex-1 py-1.5 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-1 shadow-xs transition-colors"
+                            className="flex-1 py-1.5 px-2 rounded-lg bg-[#49a760] hover:bg-[#255946] text-white font-bold text-xs flex items-center justify-center gap-1 shadow-xs transition-colors"
                           >
                             <PhoneCall className="w-3.5 h-3.5" />
                             <span>{isTe ? 'కాల్ చేయండి' : 'Call Buyer'}</span>
@@ -527,7 +527,7 @@ export const SellCropFeature: React.FC<SellCropFeatureProps> = ({
                             )}`}
                             target="_blank"
                             rel="noreferrer"
-                            className="py-1.5 px-2.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-bold text-xs flex items-center justify-center gap-1 border border-emerald-300"
+                            className="py-1.5 px-2.5 rounded-lg bg-[#e3f1e7] hover:bg-[#d5ebd9] text-[#255946] font-bold text-xs flex items-center justify-center gap-1 border border-[#49a760]"
                             title="WhatsApp"
                           >
                             <MessageSquare className="w-3.5 h-3.5" />
@@ -538,15 +538,15 @@ export const SellCropFeature: React.FC<SellCropFeatureProps> = ({
                     </div>
 
                     {/* Bottom Proposal Action */}
-                    <div className="pt-2 border-t border-slate-100">
+                    <div className="pt-2 border-t border-[#e4dfd3]">
                       <button
                         onClick={() => {
                           setProposalBuyer(req);
                           setProposalQuantity(req.requiredQuantityQuintals);
                         }}
-                        className="w-full py-2 px-3 rounded-xl bg-slate-900 hover:bg-black text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                        className="w-full py-2 px-3 rounded-xl bg-[#255946] hover:bg-[#1f4e3d] text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer"
                       >
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#f7c35f]" />
                         <span>{isTe ? 'అమ్మకం డీల్ పంపండి' : 'Send Sell Proposal'}</span>
                       </button>
                     </div>
@@ -562,35 +562,35 @@ export const SellCropFeature: React.FC<SellCropFeatureProps> = ({
           MODAL: SEND PROPOSAL
          ========================================================================= */}
       {proposalBuyer && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fadeIn">
-          <div className="bg-white rounded-2xl p-5 sm:p-6 max-w-md w-full space-y-4 shadow-xl border border-slate-100">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#173a2d]/65 backdrop-blur-xs animate-fadeIn">
+          <div className="bg-white rounded-2xl p-5 sm:p-6 max-w-md w-full space-y-4 shadow-xl border border-[#e4dfd3]">
             <div className="flex items-start justify-between">
               <div>
-                <h3 className="text-lg font-black text-slate-900">
+                <h3 className="text-lg font-black text-[#1f2c27]">
                   {isTe ? 'అమ్మకం ప్రతిపాదన పంపండి' : 'Send Sell Proposal'}
                 </h3>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[#68746f]">
                   {proposalBuyer.buyerName} • 📞 {proposalBuyer.contactPhone}
                 </p>
               </div>
               <button
                 onClick={() => setProposalBuyer(null)}
-                className="text-slate-400 hover:text-slate-600 p-1 cursor-pointer"
+                className="text-[#8a948f] hover:text-[#68746f] p-1 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs flex justify-between">
-              <span className="text-slate-600">{isTe ? 'ధర:' : 'Buying Rate:'}</span>
-              <span className="font-extrabold text-emerald-950">
+            <div className="p-3 rounded-xl bg-[#eef6f0] border border-[#c8decb] text-xs flex justify-between">
+              <span className="text-[#68746f]">{isTe ? 'ధర:' : 'Buying Rate:'}</span>
+              <span className="font-extrabold text-[#173a2d]">
                 ₹{proposalBuyer.offeredPricePerQuintal} / Quintal
               </span>
             </div>
 
             <form onSubmit={handleSubmitProposal} className="space-y-3 text-xs">
               <div>
-                <label className="block text-slate-700 font-bold mb-1">
+                <label className="block text-[#255946] font-bold mb-1">
                   {isTe ? 'అమ్మే పరిమాణం (క్వింటాళ్ళు):' : 'Quantity (Quintals):'}
                 </label>
                 <input
@@ -599,33 +599,33 @@ export const SellCropFeature: React.FC<SellCropFeatureProps> = ({
                   required
                   value={proposalQuantity}
                   onChange={(e) => setProposalQuantity(Number(e.target.value))}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-900 outline-hidden"
+                  className="w-full px-3 py-2 bg-[#f6f5f2] border border-[#e4dfd3] rounded-xl text-xs font-bold text-[#1f2c27] outline-hidden"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-700 font-bold mb-1">
+                <label className="block text-[#255946] font-bold mb-1">
                   {isTe ? 'సందేశం / పికప్ వివరాలు:' : 'Message / Pickup Notes:'}
                 </label>
                 <input
                   type="text"
                   value={proposalNote}
                   onChange={(e) => setProposalNote(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 outline-hidden"
+                  className="w-full px-3 py-2 bg-[#f6f5f2] border border-[#e4dfd3] rounded-xl text-xs text-[#1f2c27] outline-hidden"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#e4dfd3]">
                 <button
                   type="button"
                   onClick={() => setProposalBuyer(null)}
-                  className="px-3 py-1.5 rounded-xl text-slate-600 hover:bg-slate-100 font-bold cursor-pointer"
+                  className="px-3 py-1.5 rounded-xl text-[#68746f] hover:bg-[#ece9e0] font-bold cursor-pointer"
                 >
                   {isTe ? 'రద్దు' : 'Cancel'}
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-xs cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#49a760] hover:bg-[#255946] text-white font-bold shadow-xs cursor-pointer"
                 >
                   {isTe ? 'ప్రతిపాదన పంపండి' : 'Send Proposal'}
                 </button>

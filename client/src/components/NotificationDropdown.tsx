@@ -207,13 +207,13 @@ export const NotificationDropdown: React.FC<NotificationDropdownProps> = ({
       {/* Bell Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="relative p-2 rounded-xl border border-slate-200 text-slate-700 hover:text-emerald-700 hover:bg-emerald-50 hover:border-emerald-300 transition-all cursor-pointer flex items-center justify-center"
+        className="relative p-2 rounded-xl border border-[#e4dfd3] text-[#255946] hover:text-[#255946] hover:bg-[#fdf5e2] hover:border-[#f7c35f] transition-all cursor-pointer flex items-center justify-center"
         title={isTe ? 'నోటిఫికేషన్లు' : 'Notifications'}
         aria-label="Notifications"
       >
-        <Bell className="w-5 h-5 text-slate-700 hover:text-emerald-700 transition-colors" />
+        <Bell className="w-5 h-5 text-[#255946] transition-colors" />
         {unreadCount > 0 && (
-          <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1 bg-emerald-600 text-white font-bold text-[10px] rounded-full flex items-center justify-center ring-2 ring-white animate-bounce-short">
+          <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1 bg-[#f7c35f] text-[#1f2c27] font-extrabold text-[10px] rounded-full flex items-center justify-center ring-2 ring-white animate-bounce-short">
             {unreadCount}
           </span>
         )}
@@ -221,15 +221,15 @@ export const NotificationDropdown: React.FC<NotificationDropdownProps> = ({
 
       {/* Popover Dropdown */}
       {isOpen && (
-        <div className="fixed inset-x-2.5 top-16 sm:absolute sm:inset-auto sm:right-0 sm:mt-2 w-auto sm:w-96 max-h-[85vh] sm:max-h-[500px] flex flex-col bg-white rounded-2xl shadow-2xl border border-slate-200 z-50 overflow-hidden animate-fadeIn">
+        <div className="fixed inset-x-2.5 top-16 sm:absolute sm:inset-auto sm:right-0 sm:mt-2 w-auto sm:w-96 max-h-[85vh] sm:max-h-[500px] flex flex-col bg-white rounded-2xl shadow-2xl border border-[#e4dfd3] z-50 overflow-hidden animate-fadeIn">
           {/* Header */}
-          <div className="p-3.5 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
+          <div className="p-3.5 bg-[#f6f5f2] border-b border-[#e4dfd3] flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-slate-900">
+              <span className="text-xs font-bold text-[#255946]">
                 {isTe ? 'నోటిఫికేషన్లు' : 'Notifications & Alerts'}
               </span>
               {unreadCount > 0 && (
-                <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#49a760] text-white">
                   {unreadCount} {isTe ? 'కొత్తవి' : 'new'}
                 </span>
               )}
@@ -238,7 +238,7 @@ export const NotificationDropdown: React.FC<NotificationDropdownProps> = ({
             {unreadCount > 0 && (
               <button
                 onClick={markAllAsRead}
-                className="text-[11px] font-bold text-emerald-700 hover:text-emerald-900 flex items-center gap-1 cursor-pointer transition-colors"
+                className="text-[11px] font-bold text-[#255946] hover:text-[#49a760] flex items-center gap-1 cursor-pointer transition-colors"
               >
                 <CheckCheck className="w-3.5 h-3.5" />
                 <span>{isTe ? 'అన్నీ చదివినట్లు గుర్తించు' : 'Mark all read'}</span>
@@ -247,13 +247,13 @@ export const NotificationDropdown: React.FC<NotificationDropdownProps> = ({
           </div>
 
           {/* Filter Tabs */}
-          <div className="flex border-b border-slate-100 bg-white px-3 pt-2 gap-1 text-xs">
+          <div className="flex border-b border-[#e4dfd3] bg-white px-3 pt-2 gap-1 text-xs">
             <button
               onClick={() => setActiveTab('all')}
               className={`pb-2 px-2.5 font-bold transition-all border-b-2 cursor-pointer ${
                 activeTab === 'all'
-                  ? 'border-emerald-600 text-emerald-800'
-                  : 'border-transparent text-slate-500 hover:text-slate-800'
+                  ? 'border-[#49a760] text-[#255946]'
+                  : 'border-transparent text-[#68746f] hover:text-[#1f2c27]'
               }`}
             >
               {isTe ? 'అన్నీ' : 'All'} ({notifications.length})
@@ -262,22 +262,22 @@ export const NotificationDropdown: React.FC<NotificationDropdownProps> = ({
               onClick={() => setActiveTab('farming')}
               className={`pb-2 px-2.5 font-bold transition-all border-b-2 cursor-pointer flex items-center gap-1 ${
                 activeTab === 'farming'
-                  ? 'border-emerald-600 text-emerald-800'
-                  : 'border-transparent text-slate-500 hover:text-slate-800'
+                  ? 'border-[#49a760] text-[#255946]'
+                  : 'border-transparent text-[#68746f] hover:text-[#1f2c27]'
               }`}
             >
-              <Sprout className="w-3.5 h-3.5 text-emerald-600" />
+              <Sprout className="w-3.5 h-3.5 text-[#49a760]" />
               <span>{isTe ? 'సాగు దశలు' : 'Farming Steps'}</span>
             </button>
             <button
               onClick={() => setActiveTab('market')}
               className={`pb-2 px-2.5 font-bold transition-all border-b-2 cursor-pointer flex items-center gap-1 ${
                 activeTab === 'market'
-                  ? 'border-emerald-600 text-emerald-800'
-                  : 'border-transparent text-slate-500 hover:text-slate-800'
+                  ? 'border-[#49a760] text-[#255946]'
+                  : 'border-transparent text-[#68746f] hover:text-[#1f2c27]'
               }`}
             >
-              <Store className="w-3.5 h-3.5 text-blue-600" />
+              <Store className="w-3.5 h-3.5 text-[#d89b2b]" />
               <span>{isTe ? 'ఆఫర్లు' : 'Buyer Offers'}</span>
             </button>
           </div>
@@ -285,12 +285,12 @@ export const NotificationDropdown: React.FC<NotificationDropdownProps> = ({
           {/* List of Notifications */}
           <div className="max-h-84 overflow-y-auto divide-y divide-slate-100">
             {filteredNotifications.length === 0 ? (
-              <div className="p-8 text-center text-xs text-slate-500 space-y-1">
-                <Check className="w-6 h-6 text-emerald-600 mx-auto" />
-                <p className="font-semibold text-slate-700">
+              <div className="p-8 text-center text-xs text-[#68746f] space-y-1">
+                <Check className="w-6 h-6 text-[#49a760] mx-auto" />
+                <p className="font-semibold text-[#255946]">
                   {isTe ? 'ప్రస్తుతానికి కొత్త నోటిఫికేషన్లు లేవు' : 'No notifications in this category'}
                 </p>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[11px] text-[#8a948f]">
                   {isTe ? 'మీరు అన్ని పనులను పూర్తి చేశారు.' : 'You are all caught up.'}
                 </p>
               </div>
@@ -298,15 +298,15 @@ export const NotificationDropdown: React.FC<NotificationDropdownProps> = ({
               filteredNotifications.map((notif) => (
                 <div
                   key={notif.id}
-                  className={`p-3.5 hover:bg-slate-50/80 transition-colors space-y-2 ${
-                    !notif.isRead ? 'bg-emerald-50/30' : ''
+                  className={`p-3.5 hover:bg-[#f6f5f2] transition-colors space-y-2 ${
+                    !notif.isRead ? 'bg-[#eef6f0]/30' : ''
                   }`}
                 >
                   <div className="flex items-start gap-2.5">
                     <div
                       className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${
                         notif.type === 'farming_step'
-                          ? 'bg-emerald-100 text-emerald-800'
+                          ? 'bg-[#e3f1e7] text-[#255946]'
                           : 'bg-blue-100 text-blue-800'
                       }`}
                     >
@@ -321,17 +321,17 @@ export const NotificationDropdown: React.FC<NotificationDropdownProps> = ({
                       <div className="flex items-center justify-between gap-1">
                         <h4
                           className={`text-xs font-bold truncate ${
-                            !notif.isRead ? 'text-slate-950' : 'text-slate-800'
+                            !notif.isRead ? 'text-slate-950' : 'text-[#255946]'
                           }`}
                         >
                           {isTe ? notif.titleTe : notif.titleEn}
                         </h4>
-                        <span className="text-[10px] text-slate-500 shrink-0 font-medium">
+                        <span className="text-[10px] text-[#68746f] shrink-0 font-medium">
                           {isTe ? notif.timeAgoTe : notif.timeAgoEn}
                         </span>
                       </div>
 
-                      <p className="text-[11px] text-slate-600 leading-relaxed">
+                      <p className="text-[11px] text-[#68746f] leading-relaxed">
                         {isTe ? notif.messageTe : notif.messageEn}
                       </p>
 
@@ -339,14 +339,14 @@ export const NotificationDropdown: React.FC<NotificationDropdownProps> = ({
                         <div className="pt-1 flex items-center justify-between">
                           <button
                             onClick={() => handleAction(notif)}
-                            className="text-[11px] font-bold text-emerald-700 hover:text-emerald-900 inline-flex items-center gap-1 cursor-pointer"
+                            className="text-[11px] font-bold text-[#255946] hover:text-[#255946] inline-flex items-center gap-1 cursor-pointer"
                           >
                             <span>{isTe ? notif.actionLabelTe : notif.actionLabelEn}</span>
                             <ArrowRight className="w-3 h-3" />
                           </button>
 
                           {!notif.isRead && (
-                            <span className="w-2 h-2 rounded-full bg-emerald-600" />
+                            <span className="w-2 h-2 rounded-full bg-[#49a760]" />
                           )}
                         </div>
                       )}
@@ -358,8 +358,8 @@ export const NotificationDropdown: React.FC<NotificationDropdownProps> = ({
           </div>
 
           {/* Footer */}
-          <div className="p-2.5 bg-slate-50 border-t border-slate-100 text-center">
-            <span className="text-[10px] font-semibold text-slate-600">
+          <div className="p-2.5 bg-[#f6f5f2] border-t border-[#e4dfd3] text-center">
+            <span className="text-[10px] font-semibold text-[#68746f]">
               {isTe
                 ? '🌾 పంటలు మరియు ధరల మార్పులను ఎప్పటికప్పుడు తెలుసుకోండి'
                 : '🌾 Real-time alerts for farming steps & mandi buyer rates'}

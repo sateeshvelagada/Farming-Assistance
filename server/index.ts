@@ -1,17 +1,15 @@
+import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
-import dotenv from 'dotenv';
 import apiRouter from './routes.ts';
 import { initDb } from './db.ts';
 
-dotenv.config();
-
-// Global crash protection guards to prevent process termination
+// Global error handlers to log and prevent unexpected process termination
 process.on('uncaughtException', (err) => {
-  console.error('[Server UncaughtException]', err);
+  console.error('[Server UncaughtException]', err.message, err.stack);
 });
 process.on('unhandledRejection', (reason) => {
   console.error('[Server UnhandledRejection]', reason);
@@ -81,8 +79,14 @@ async function startServer() {
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`[Server] Farming Assistance Platform running at http://0.0.0.0:${PORT}`);
   });
+
+  // Keep the process alive
+  await new Promise(() => {});
 }
 
-startServer();
+startServer().catch((err) => {
+  console.error('[Server] Startup error:', err);
+  process.exit(1);
+});
 
 export default app;

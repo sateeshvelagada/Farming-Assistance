@@ -439,7 +439,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
   );
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col">
+    <div className="min-h-screen bg-[#f6f5f2] flex flex-col">
       {/* SIDEBAR DRAWER (Triggered by 3-line hamburger menu) */}
       <DashboardSidebar
         isOpen={sidebarOpen}
@@ -452,26 +452,26 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       />
 
       {/* TOP CONTROL BAR (Hamburger Menu Button + Title + District) */}
-      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
+      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#e4dfd3] shadow-xs">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             {/* HAMBURGER MENU BUTTON */}
             <button
               onClick={() => setSidebarOpen(true)}
-              className="p-2 rounded-xl border border-slate-200 text-slate-700 hover:text-emerald-700 hover:bg-emerald-50 hover:border-emerald-300 transition-all cursor-pointer flex items-center gap-1.5 shrink-0 group"
+              className="p-2 rounded-xl border border-[#e4dfd3] text-[#255946] hover:text-[#255946] hover:bg-[#eef6f0] hover:border-[#49a760] transition-all cursor-pointer flex items-center gap-1.5 shrink-0 group"
               title={isTe ? 'మెనూ' : 'Menu'}
             >
-              <Menu className="w-5 h-5 text-slate-800 group-hover:text-emerald-700" />
-              <span className="text-xs font-bold hidden sm:inline text-slate-700 group-hover:text-emerald-800">
+              <Menu className="w-5 h-5 text-[#255946] group-hover:text-[#255946]" />
+              <span className="text-xs font-bold hidden sm:inline text-[#255946] group-hover:text-[#255946]">
                 {isTe ? 'మెనూ' : 'Menu'}
               </span>
             </button>
 
             <div className="flex items-center gap-2 min-w-0">
-              <span className="text-xs sm:text-base font-bold text-slate-900 tracking-tight truncate max-w-[120px] xs:max-w-[200px] sm:max-w-none">
+              <span className="text-xs sm:text-base font-extrabold text-[#1f2c27] tracking-tight truncate max-w-[120px] xs:max-w-[200px] sm:max-w-none">
                 {isTe ? 'వ్యవసాయ డాష్‌బోర్డ్' : 'Agricultural Dashboard'}
               </span>
-              <span className="hidden md:inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 uppercase shrink-0">
+              <span className="hidden md:inline-flex px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#e3f1e7] text-[#255946] uppercase shrink-0">
                 {activeSection === 'overview'
                   ? isTe ? 'సమీక్ష' : 'Overview'
                   : activeSection === 'crop-selection-guide'
@@ -508,15 +508,15 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               onNavigateToMarket={() => setActiveSection('crop-market-sell')}
             />
 
-            <div className="flex items-center gap-1.5 bg-slate-100/90 px-2.5 sm:px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 max-w-[125px] sm:max-w-none">
-              <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-600 shrink-0" />
-              <span className="hidden sm:inline text-slate-500 font-medium">
+            <div className="flex items-center gap-1.5 bg-[#f6f5f2] px-2.5 sm:px-3 py-1.5 rounded-xl border border-[#e4dfd3] text-xs font-bold text-[#255946] max-w-[125px] sm:max-w-none">
+              <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#49a760] shrink-0" />
+              <span className="hidden sm:inline text-[#68746f] font-medium">
                 {isTe ? 'ప్రాంతం:' : 'District:'}
               </span>
               <select
                 value={selectedDistrict}
                 onChange={(e) => setSelectedDistrict(e.target.value)}
-                className="bg-transparent text-slate-900 font-bold outline-hidden cursor-pointer truncate max-w-[85px] sm:max-w-none text-xs"
+                className="bg-transparent text-[#1f2c27] font-bold outline-hidden cursor-pointer truncate max-w-[85px] sm:max-w-none text-xs"
               >
                 {ALL_DISTRICTS.map((d) => (
                   <option key={d} value={d}>
@@ -537,14 +537,14 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         {activeSection === 'overview' && (
           <div className="space-y-8 animate-fadeIn">
             {/* WELCOME BANNER */}
-            <div className="bg-gradient-to-r from-emerald-800 via-teal-900 to-emerald-950 rounded-2xl p-6 sm:p-8 text-white shadow-md border border-emerald-700/60">
+            <div className="bg-[#1f4e3d] border-b-4 border-[#f7c35f] rounded-2xl p-6 sm:p-8 text-white shadow-md border border-[#2d6651]">
               <div className="space-y-1.5 max-w-3xl">
                 <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
                   {isTe
                     ? `స్వాగతం, ${currentUser?.name || 'రైతు మిత్రులు'}`
                     : `Welcome, ${currentUser?.name || 'Farmer Friend'}`}
                 </h1>
-                <p className="text-xs sm:text-sm text-emerald-100 font-normal">
+                <p className="text-xs sm:text-sm text-[#d5dfd9] font-normal">
                   {isTe
                     ? 'మీ పంటల సాగు పురోగతి, మార్కెట్ ధరలు మరియు కొనుగోలు-అమ్మకాలను ఇక్కడ నిర్వహించండి.'
                     : 'Track your cultivation progress, regional market rates, and trade opportunities.'}
@@ -560,18 +560,18 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             />
 
             {/* ACTIVE CROPS IN PROGRESS */}
-            <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-slate-200 space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+            <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-[#e4dfd3] space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e4dfd3] pb-4">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="p-1.5 rounded-lg bg-emerald-100 text-emerald-800">
+                    <span className="p-1.5 rounded-lg bg-[#e3f1e7] text-[#255946]">
                       <Sprout className="w-5 h-5" />
                     </span>
-                    <h2 className="text-xl font-bold text-slate-900">
+                    <h2 className="text-xl font-bold text-[#1f2c27]">
                       {isTe ? 'ప్రస్తుత సాగు పురోగతి' : 'Active Crops in Progress'}
                     </h2>
                   </div>
-                  <p className="text-xs text-slate-500 mt-1">
+                  <p className="text-xs text-[#68746f] mt-1">
                     {isTe
                       ? 'ప్రారంభించిన పంటల సమయం (రోజులు) మరియు దశలవారీ పురోగతి.'
                       : 'Monitor growth days, round progress, and advance cultivation stages.'}
@@ -583,7 +583,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                     setCropGuideSubStage('selection');
                     setActiveSection('crop-selection-guide');
                   }}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs border border-emerald-200 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#eef6f0] hover:bg-[#e3f1e7] text-[#255946] font-bold text-xs border border-[#c8decb] transition-colors cursor-pointer"
                 >
                   <PlusCircle className="w-4 h-4" />
                   <span>{isTe ? 'కొత్త పంట సాగు ప్రారంభించండి' : 'Start New Crop'}</span>
@@ -591,16 +591,16 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               </div>
 
               {activeFarmingCrops.length === 0 ? (
-                <div className="p-8 text-center bg-slate-50 rounded-2xl border border-dashed border-slate-200 space-y-3">
-                  <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
+                <div className="p-8 text-center bg-[#f6f5f2] rounded-2xl border border-dashed border-[#e4dfd3] space-y-3">
+                  <div className="w-12 h-12 rounded-full bg-[#e3f1e7] text-[#255946] flex items-center justify-center mx-auto">
                     <Sprout className="w-6 h-6" />
                   </div>
-                  <h3 className="text-sm font-bold text-slate-800">
+                  <h3 className="text-sm font-bold text-[#255946]">
                     {isTe
                       ? 'ప్రస్తుతం ఏ పంట సాగు పురోగతిలో లేదు'
                       : 'No Active Crops Tracked'}
                   </h3>
-                  <p className="text-xs text-slate-500 max-w-md mx-auto">
+                  <p className="text-xs text-[#68746f] max-w-md mx-auto">
                     {isTe
                       ? 'పంట ఎంపిక & సాగు మార్గదర్శిని నుండి ఒక పంటను ఎంచుకుని "సాగు ప్రారంభించండి" నొక్కండి.'
                       : 'Select a crop variety in the Crop Selection & Guide section to track progress.'}
@@ -610,7 +610,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                       setCropGuideSubStage('selection');
                       setActiveSection('crop-selection-guide');
                     }}
-                    className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition-all inline-flex items-center gap-2 cursor-pointer"
+                    className="px-4 py-2 bg-[#49a760] hover:bg-[#255946] text-white rounded-xl text-xs font-bold transition-all inline-flex items-center gap-2 cursor-pointer"
                   >
                     <span>{isTe ? 'పంటలను ఎంచుకోండి' : 'Choose a Crop to Farm'}</span>
                     <ArrowRight className="w-4 h-4" />
@@ -636,17 +636,17 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                     return (
                       <div
                         key={item.id}
-                        className="p-5 rounded-2xl bg-gradient-to-br from-white to-emerald-50/30 border border-emerald-200/80 shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-4"
+                        className="p-5 rounded-2xl bg-gradient-to-br from-white to-[#f6f5f2] border border-[#c8decb] shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-4"
                       >
                         <div className="flex items-start justify-between gap-3">
                           <div>
-                            <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 tracking-wider">
+                            <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-[#e3f1e7] text-[#255946] tracking-wider">
                               {isTe ? 'సాగులో ఉంది' : 'In Cultivation'}
                             </span>
-                            <h3 className="text-lg font-extrabold text-slate-900 mt-1">
+                            <h3 className="text-lg font-extrabold text-[#1f2c27] mt-1">
                               {isTe ? item.cropNameTe : item.cropNameEn}
                             </h3>
-                            <p className="text-xs font-semibold text-emerald-700">
+                            <p className="text-xs font-semibold text-[#255946]">
                               {item.varietyName}
                             </p>
                           </div>
@@ -658,7 +658,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                                 cx="40"
                                 cy="40"
                                 r="34"
-                                stroke="#E2E8F0"
+                                stroke="#e4dfd3"
                                 strokeWidth="7"
                                 fill="transparent"
                               />
@@ -666,7 +666,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                                 cx="40"
                                 cy="40"
                                 r="34"
-                                stroke="#059669"
+                                stroke="#49a760"
                                 strokeWidth="7"
                                 strokeDasharray={2 * Math.PI * 34}
                                 strokeDashoffset={
@@ -679,10 +679,10 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                               />
                             </svg>
                             <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                              <span className="text-xs font-black text-slate-900 leading-tight">
+                              <span className="text-xs font-black text-[#1f2c27] leading-tight">
                                 {progressPercent}%
                               </span>
-                              <span className="text-[8px] font-bold text-slate-500 uppercase">
+                              <span className="text-[8px] font-bold text-[#68746f] uppercase">
                                 {isTe ? 'పూర్తి' : 'Done'}
                               </span>
                             </div>
@@ -690,28 +690,28 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                         </div>
 
                         {/* Days and Stage Progress Info */}
-                        <div className="grid grid-cols-2 gap-2 bg-white p-3 rounded-xl border border-slate-100 text-xs">
+                        <div className="grid grid-cols-2 gap-2 bg-white p-3 rounded-xl border border-[#e4dfd3] text-xs">
                           <div>
-                            <span className="text-[10px] font-bold text-slate-400 uppercase block">
+                            <span className="text-[10px] font-bold text-[#8a948f] uppercase block">
                               {isTe ? 'గడిచిన రోజులు' : 'Current Day'}
                             </span>
-                            <span className="font-extrabold text-slate-900 text-sm flex items-center gap-1">
-                              <Clock className="w-3.5 h-3.5 text-emerald-600" />
+                            <span className="font-extrabold text-[#1f2c27] text-sm flex items-center gap-1">
+                              <Clock className="w-3.5 h-3.5 text-[#49a760]" />
                               Day {daysPassed} / {item.durationDays}
                             </span>
                           </div>
                           <div>
-                            <span className="text-[10px] font-bold text-slate-400 uppercase block">
+                            <span className="text-[10px] font-bold text-[#8a948f] uppercase block">
                               {isTe ? 'ప్రస్తుత దశ' : 'Farming Stage'}
                             </span>
-                            <span className="font-extrabold text-slate-900 text-sm">
+                            <span className="font-extrabold text-[#1f2c27] text-sm">
                               Step {item.currentStepIndex + 1} of {item.totalSteps}
                             </span>
                           </div>
                         </div>
 
                         {/* Action buttons */}
-                        <div className="flex items-center gap-2 pt-1 border-t border-slate-100">
+                        <div className="flex items-center gap-2 pt-1 border-t border-[#e4dfd3]">
                           {/* CONTINUE DIRECT ACCESS BUTTON */}
                           <button
                             onClick={() => {
@@ -721,7 +721,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                               setCropGuideSubStage('guidance');
                               setActiveSection('crop-selection-guide');
                             }}
-                            className="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all shadow-xs cursor-pointer"
+                            className="flex-1 py-2 px-3 rounded-xl bg-[#49a760] hover:bg-[#255946] text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all shadow-xs cursor-pointer"
                           >
                             <span>{isTe ? 'సాగు సమాచారం కొనసాగించండి' : 'Continue Farming'}</span>
                             <ArrowRight className="w-3.5 h-3.5" />
@@ -730,7 +730,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                           <button
                             onClick={() => onAdvanceFarmingStep(item.id)}
                             title={isTe ? 'తదుపరి దశకు మార్చండి' : 'Advance to next stage'}
-                            className="p-2 rounded-xl bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-800 transition-colors"
+                            className="p-2 rounded-xl bg-[#ece9e0] hover:bg-[#e3f1e7] text-[#255946] hover:text-[#255946] transition-colors"
                           >
                             <RefreshCw className="w-4 h-4" />
                           </button>
@@ -738,7 +738,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                           <button
                             onClick={() => onDeleteActiveFarmingCrop(item.id)}
                             title={isTe ? 'సాగు రద్దు చేయండి' : 'Remove crop tracking'}
-                            className="p-2 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-400 hover:text-rose-600 transition-colors"
+                            className="p-2 rounded-xl bg-[#ece9e0] hover:bg-rose-50 text-[#8a948f] hover:text-rose-600 transition-colors"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -770,15 +770,15 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <button
                 onClick={() => setActiveSection('crop-market-sell')}
-                className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-emerald-300 hover:shadow-md transition-all text-left space-y-1 cursor-pointer"
+                className="p-5 rounded-2xl bg-white border border-[#e4dfd3] shadow-xs hover:border-[#49a760] hover:shadow-md transition-all text-left space-y-1 cursor-pointer"
               >
-                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                <span className="text-[11px] font-bold text-[#8a948f] uppercase tracking-wider">
                   {isTe ? 'అమ్మకానికి రైతుల పంటలు' : 'Farmer Published Crops'}
                 </span>
-                <p className="text-2xl font-black text-slate-900">
+                <p className="text-2xl font-black text-[#1f2c27]">
                   {farmerCrops.length}
                 </p>
-                <span className="text-xs text-emerald-700 font-semibold flex items-center gap-1">
+                <span className="text-xs text-[#255946] font-semibold flex items-center gap-1">
                   <Sprout className="w-3.5 h-3.5" />
                   {isTe ? 'ప్రచురించిన పంటల జాబితాలు' : 'Active crops for sale'}
                 </span>
@@ -786,12 +786,12 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
               <button
                 onClick={() => setActiveSection('crop-market-buy')}
-                className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-emerald-300 hover:shadow-md transition-all text-left space-y-1 cursor-pointer"
+                className="p-5 rounded-2xl bg-white border border-[#e4dfd3] shadow-xs hover:border-[#49a760] hover:shadow-md transition-all text-left space-y-1 cursor-pointer"
               >
-                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                <span className="text-[11px] font-bold text-[#8a948f] uppercase tracking-wider">
                   {isTe ? 'కొనుగోలు ఆఫర్లు' : 'Buy Demands'}
                 </span>
-                <p className="text-2xl font-black text-slate-900">
+                <p className="text-2xl font-black text-[#1f2c27]">
                   {buyerRequirements.length}
                 </p>
                 <span className="text-xs text-amber-700 font-semibold flex items-center gap-1">
@@ -802,12 +802,12 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
               <button
                 onClick={() => setActiveSection('marketplace-inventory')}
-                className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-emerald-300 hover:shadow-md transition-all text-left space-y-1 cursor-pointer"
+                className="p-5 rounded-2xl bg-white border border-[#e4dfd3] shadow-xs hover:border-[#49a760] hover:shadow-md transition-all text-left space-y-1 cursor-pointer"
               >
-                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                <span className="text-[11px] font-bold text-[#8a948f] uppercase tracking-wider">
                   {isTe ? 'ఎరువుల ఉత్పత్తులు' : 'Listed Fertilizers'}
                 </span>
-                <p className="text-2xl font-black text-slate-900">
+                <p className="text-2xl font-black text-[#1f2c27]">
                   {products.length}
                 </p>
                 <span className="text-xs text-blue-700 font-semibold flex items-center gap-1">
@@ -816,11 +816,11 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                 </span>
               </button>
 
-              <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-1">
-                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+              <div className="p-5 rounded-2xl bg-white border border-[#e4dfd3] shadow-xs space-y-1">
+                <span className="text-[11px] font-bold text-[#8a948f] uppercase tracking-wider">
                   {isTe ? 'పంట ఒప్పందాలు' : 'Crop Deals'}
                 </span>
-                <p className="text-2xl font-black text-slate-900">{deals.length}</p>
+                <p className="text-2xl font-black text-[#1f2c27]">{deals.length}</p>
                 <span className="text-xs text-purple-700 font-semibold flex items-center gap-1">
                   <IndianRupee className="w-3.5 h-3.5" />
                   {isTe ? 'చర్చల్లో ఉన్న ఒప్పందాలు' : 'Trade requests in progress'}
@@ -836,13 +836,13 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         {activeSection === 'crop-selection-guide' && (
           <div className="space-y-6 animate-fadeIn">
             {/* WORKFLOW HEADER & TABS */}
-            <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-slate-200 space-y-5">
+            <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-[#e4dfd3] space-y-5">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                  <h2 className="text-2xl font-bold text-slate-900">
+                  <h2 className="text-2xl font-bold text-[#1f2c27]">
                     {isTe ? 'పంట ఎంపిక & సాగు మార్గదర్శిని' : 'Crop Selection & Farming Guide'}
                   </h2>
-                  <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                  <p className="text-xs sm:text-sm text-[#68746f] mt-1">
                     {isTe
                       ? 'మీ ప్రాంతానికి అనువైన పంటలు, ధరలను పరిశీలించి 12 దశల సాగు మార్గదర్శకాలను పొందండి.'
                       : 'Choose regional crops, check market rates, and follow step-by-step farming guides.'}
@@ -850,16 +850,16 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                 </div>
 
                 {/* Quick District Selector */}
-                <div className="flex items-center gap-2 bg-slate-50 border border-slate-200 p-2 rounded-xl shrink-0">
-                  <MapPin className="w-4 h-4 text-emerald-600" />
+                <div className="flex items-center gap-2 bg-[#f6f5f2] border border-[#e4dfd3] p-2 rounded-xl shrink-0">
+                  <MapPin className="w-4 h-4 text-[#49a760]" />
                   <div className="text-left">
-                    <span className="text-[10px] font-medium text-slate-400 block uppercase">
+                    <span className="text-[10px] font-medium text-[#8a948f] block uppercase">
                       {isTe ? 'జిల్లా' : 'District'}
                     </span>
                     <select
                       value={selectedDistrict}
                       onChange={(e) => setSelectedDistrict(e.target.value)}
-                      className="text-xs font-bold text-slate-800 bg-transparent border-none outline-hidden cursor-pointer"
+                      className="text-xs font-bold text-[#255946] bg-transparent border-none outline-hidden cursor-pointer"
                     >
                       {ALL_DISTRICTS.map((d) => (
                         <option key={d} value={d}>
@@ -872,37 +872,37 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               </div>
 
               {/* TABS */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-slate-100">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-[#e4dfd3]">
                 {/* Stage 1 Tab */}
                 <button
                   onClick={() => setCropGuideSubStage('selection')}
                   className={`p-3.5 rounded-xl text-left transition-all border flex items-center justify-between cursor-pointer ${
                     cropGuideSubStage === 'selection'
-                      ? 'bg-emerald-50 border-emerald-500 shadow-xs'
-                      : 'bg-slate-50 border-slate-200 hover:bg-slate-100 text-slate-700'
+                      ? 'bg-[#eef6f0] border-[#49a760] shadow-xs'
+                      : 'bg-[#f6f5f2] border-[#e4dfd3] hover:bg-[#ece9e0] text-[#255946]'
                   }`}
                 >
                   <div className="flex items-center gap-3">
                     <div
                       className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 ${
                         cropGuideSubStage === 'selection'
-                          ? 'bg-emerald-600 text-white'
-                          : 'bg-slate-200 text-slate-700'
+                          ? 'bg-[#49a760] text-white'
+                          : 'bg-slate-200 text-[#255946]'
                       }`}
                     >
                       1
                     </div>
                     <div>
-                      <h4 className="text-sm font-bold text-slate-900">
+                      <h4 className="text-sm font-bold text-[#1f2c27]">
                         {isTe ? '1. పంట ఎంపిక & మార్కెట్ ధరలు' : '1. Crop Selection & Rates'}
                       </h4>
-                      <span className="text-[11px] text-slate-500">
+                      <span className="text-[11px] text-[#68746f]">
                         {isTe ? 'అనువైన రకాలు & ధరలు' : 'Varieties and district rates'}
                       </span>
                     </div>
                   </div>
                   {cropGuideSubStage === 'selection' && (
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#49a760] text-white">
                       Active
                     </span>
                   )}
@@ -913,31 +913,31 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                   onClick={() => setCropGuideSubStage('guidance')}
                   className={`p-3.5 rounded-xl text-left transition-all border flex items-center justify-between cursor-pointer ${
                     cropGuideSubStage === 'guidance'
-                      ? 'bg-emerald-50 border-emerald-500 shadow-xs'
-                      : 'bg-slate-50 border-slate-200 hover:bg-slate-100 text-slate-700'
+                      ? 'bg-[#eef6f0] border-[#49a760] shadow-xs'
+                      : 'bg-[#f6f5f2] border-[#e4dfd3] hover:bg-[#ece9e0] text-[#255946]'
                   }`}
                 >
                   <div className="flex items-center gap-3">
                     <div
                       className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 ${
                         cropGuideSubStage === 'guidance'
-                          ? 'bg-emerald-600 text-white'
-                          : 'bg-slate-200 text-slate-700'
+                          ? 'bg-[#49a760] text-white'
+                          : 'bg-slate-200 text-[#255946]'
                       }`}
                     >
                       2
                     </div>
                     <div>
-                      <h4 className="text-sm font-bold text-slate-900">
+                      <h4 className="text-sm font-bold text-[#1f2c27]">
                         {isTe ? '2. సాగు మార్గదర్శిని' : '2. Farming Guidance'}
                       </h4>
-                      <span className="text-[11px] text-slate-500">
+                      <span className="text-[11px] text-[#68746f]">
                         {isTe ? 'దశలవారీ సాగు షెడ్యూల్' : 'Step-by-step guidance & photos'}
                       </span>
                     </div>
                   </div>
                   {cropGuideSubStage === 'guidance' && (
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#49a760] text-white">
                       Active
                     </span>
                   )}
@@ -946,9 +946,9 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
               {/* Toast confirmation banner */}
               {cropTrackedToast && (
-                <div className="p-3 bg-emerald-700 text-white rounded-xl flex items-center justify-between text-xs font-bold animate-fadeIn">
+                <div className="p-3 bg-[#255946] text-white rounded-xl flex items-center justify-between text-xs font-bold animate-fadeIn">
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-200" />
+                    <CheckCircle2 className="w-4 h-4 text-[#f7c35f]" />
                     <span>
                       {isTe
                         ? `✓ ${cropTrackedToast} సాగు విజయవంతంగా ప్రారంభించబడింది! ఇది మీ హోమ్ సమీక్షలో ట్రాక్ చేయబడుతోంది.`
@@ -957,7 +957,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                   </div>
                   <button
                     onClick={() => setActiveSection('overview')}
-                    className="px-3 py-1 bg-white text-emerald-900 rounded-lg text-xs font-extrabold hover:bg-emerald-50 transition-colors cursor-pointer shrink-0"
+                    className="px-3 py-1 bg-white text-[#255946] rounded-lg text-xs font-extrabold hover:bg-[#eef6f0] transition-colors cursor-pointer shrink-0"
                   >
                     {isTe ? 'హోమ్‌లో చూడండి →' : 'View on Overview →'}
                   </button>
@@ -971,16 +971,16 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             {cropGuideSubStage === 'selection' && (
               <div className="space-y-6 animate-fadeIn">
                 {/* Search & Filter Bar */}
-                <div className="bg-white rounded-2xl p-6 shadow-xs border border-slate-200 space-y-4">
+                <div className="bg-white rounded-2xl p-6 shadow-xs border border-[#e4dfd3] space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="relative flex-1">
-                      <Search className="w-4 h-4 absolute left-3.5 top-3 text-slate-400" />
+                      <Search className="w-4 h-4 absolute left-3.5 top-3 text-[#8a948f]" />
                       <input
                         type="text"
                         value={cropSearchQuery}
                         onChange={(e) => setCropSearchQuery(e.target.value)}
                         placeholder={isTe ? 'పంట పేరు వెతకండి (వరి, మిర్చి, పత్తి...)' : 'Search crops (Rice, Chilli, Cotton...)'}
-                        className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 outline-hidden focus:border-emerald-500"
+                        className="w-full pl-9 pr-3 py-2 bg-[#f6f5f2] border border-[#e4dfd3] rounded-xl text-xs font-semibold text-[#255946] outline-hidden focus:border-[#49a760]"
                       />
                     </div>
 
@@ -988,7 +988,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                       <select
                         value={cropCategoryFilter}
                         onChange={(e) => setCropCategoryFilter(e.target.value)}
-                        className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-800 outline-hidden cursor-pointer"
+                        className="px-3 py-2 bg-[#f6f5f2] border border-[#e4dfd3] rounded-xl text-xs font-bold text-[#255946] outline-hidden cursor-pointer"
                       >
                         <option value="all">{isTe ? 'అన్ని పంట వర్గాలు' : 'All Crop Types'}</option>
                         <option value="cereals">{isTe ? 'ధాన్యాలు (Cereals)' : 'Cereals & Grains'}</option>
@@ -999,7 +999,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
                       <button
                         onClick={() => setComparingVarieties(selectedCrop.varieties)}
-                        className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5 transition-all shadow-xs cursor-pointer shrink-0"
+                        className="px-3.5 py-2 rounded-xl bg-[#49a760] hover:bg-[#255946] text-white font-bold text-xs flex items-center gap-1.5 transition-all shadow-xs cursor-pointer shrink-0"
                       >
                         <TrendingUp className="w-4 h-4" />
                         <span>{t('compareVarieties')}</span>
@@ -1009,7 +1009,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
                   {/* Crop Selection Horizontal Tiles */}
                   <div className="space-y-2">
-                    <span className="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider block">
+                    <span className="text-[11px] font-extrabold text-[#68746f] uppercase tracking-wider block">
                       {isTe
                         ? `${selectedDistrict} ప్రాంతంలో పండించదగిన పంటలు (${filteredCrops.length})`
                         : `Crops Recommended for ${selectedDistrict} (${filteredCrops.length})`}
@@ -1027,8 +1027,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                             }}
                             className={`p-3.5 rounded-2xl border text-center transition-all cursor-pointer flex flex-col items-center justify-between gap-1.5 ${
                               isSelected
-                                ? 'bg-emerald-600 text-white border-emerald-600 shadow-md transform -translate-y-0.5'
-                                : 'bg-white border-slate-200 text-slate-700 hover:border-emerald-300 hover:bg-emerald-50/50'
+                                ? 'bg-[#49a760] text-white border-emerald-600 shadow-md transform -translate-y-0.5'
+                                : 'bg-white border-[#e4dfd3] text-[#255946] hover:border-[#49a760] hover:bg-[#eef6f0]'
                             }`}
                           >
                             <span className="text-3xl">{c.icon}</span>
@@ -1038,8 +1038,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                             <span
                               className={`text-[9px] font-bold px-2 py-0.5 rounded-full ${
                                 isSelected
-                                  ? 'bg-emerald-700/80 text-white'
-                                  : 'bg-slate-100 text-slate-500'
+                                  ? 'bg-[#255946]/80 text-white'
+                                  : 'bg-[#ece9e0] text-[#68746f]'
                               }`}
                             >
                               {c.varieties.length} {isTe ? 'రకాలు' : 'Varieties'}
@@ -1057,11 +1057,11 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="text-2xl">{selectedCrop.icon}</span>
-                        <h3 className="text-xl font-bold text-slate-900">
+                        <h3 className="text-xl font-bold text-[#1f2c27]">
                           {isTe ? `${selectedCrop.nameTe} రకాలు & ధరలు` : `${selectedCrop.nameEn} Varieties & Rates`}
                         </h3>
                       </div>
-                      <p className="text-xs text-slate-500 mt-0.5">
+                      <p className="text-xs text-[#68746f] mt-0.5">
                         {isTe
                           ? 'అనువైన రకాన్ని ఎంచుకుని సాగు విధానాన్ని పరిశీలించండి.'
                           : 'Select a variety to view duration, market price, and farming schedule.'}
@@ -1073,7 +1073,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                         setCropGuideSubStage('guidance');
                         setActiveGuideStepIndex(0);
                       }}
-                      className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-100 hover:bg-emerald-200 text-emerald-900 rounded-xl text-xs font-bold transition-colors cursor-pointer shrink-0"
+                      className="inline-flex items-center gap-2 px-4 py-2 bg-[#e3f1e7] hover:bg-[#d5ebd9] text-[#255946] rounded-xl text-xs font-bold transition-colors cursor-pointer shrink-0"
                     >
                       <span>{isTe ? 'సాగు మార్గదర్శిని →' : 'View Farming Guide →'}</span>
                       <ArrowRight className="w-4 h-4" />
@@ -1085,23 +1085,23 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                     {selectedCrop.varieties.map((v) => (
                       <div
                         key={v.id}
-                        className="bg-white rounded-2xl p-6 shadow-xs border border-slate-200 hover:border-emerald-400 hover:shadow-md transition-all flex flex-col justify-between space-y-5"
+                        className="bg-white rounded-2xl p-6 shadow-xs border border-[#e4dfd3] hover:border-[#49a760] hover:shadow-md transition-all flex flex-col justify-between space-y-5"
                       >
                         <div className="space-y-3">
                           {/* Variety Header & Demand Tag */}
                           <div className="flex items-start justify-between gap-2">
                             <div>
-                              <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100">
+                              <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#255946] bg-[#eef6f0] px-2 py-0.5 rounded-md border border-[#dce8de]">
                                 {isTe ? 'ధృవీకరించబడిన వంగడం' : 'Certified Variety'}
                               </span>
-                              <h4 className="text-lg font-extrabold text-slate-900 mt-1">
+                              <h4 className="text-lg font-extrabold text-[#1f2c27] mt-1">
                                 {v.varietyName}
                               </h4>
                             </div>
                             <span
                               className={`text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase ${
                                 v.demandLevel === 'high'
-                                  ? 'bg-emerald-100 text-emerald-800'
+                                  ? 'bg-[#e3f1e7] text-[#255946]'
                                   : 'bg-blue-100 text-blue-800'
                               }`}
                             >
@@ -1111,25 +1111,25 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                             </span>
                           </div>
 
-                          <p className="text-xs text-slate-600 leading-relaxed font-medium">
+                          <p className="text-xs text-[#68746f] leading-relaxed font-medium">
                             {isTe ? v.descriptionTe : v.descriptionEn}
                           </p>
 
                           {/* Live Current Year Rates Box */}
-                          <div className="bg-emerald-50/70 p-4 rounded-xl border border-emerald-100 space-y-2">
-                            <span className="text-[10px] font-extrabold text-emerald-800 uppercase block tracking-wider">
+                          <div className="bg-[#eef6f0] p-4 rounded-xl border border-[#dce8de] space-y-2">
+                            <span className="text-[10px] font-extrabold text-[#255946] uppercase block tracking-wider">
                               {isTe ? 'ప్రస్తుత సంవత్సర మార్కెట్ కొనుగోలు రేటు' : 'Current Year Market Procurement Rate'}
                             </span>
                             <div className="flex items-baseline justify-between">
                               <div className="flex items-baseline gap-1">
-                                <span className="text-2xl font-black text-slate-900">
+                                <span className="text-2xl font-black text-[#1f2c27]">
                                   ₹{v.averagePricePerQuintal.toLocaleString('en-IN')}
                                 </span>
-                                <span className="text-xs font-extrabold text-slate-600">
+                                <span className="text-xs font-extrabold text-[#68746f]">
                                   / {isTe ? 'క్వింటాలు' : 'Quintal'}
                                 </span>
                               </div>
-                              <span className="text-xs font-bold text-emerald-700 bg-white px-2.5 py-1 rounded-lg border border-emerald-200">
+                              <span className="text-xs font-bold text-[#255946] bg-white px-2.5 py-1 rounded-lg border border-[#c8decb]">
                                 ~₹{v.averagePricePerKg.toFixed(2)} / kg
                               </span>
                             </div>
@@ -1137,21 +1137,21 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
                           {/* Agronomic Specs Grid */}
                           <div className="grid grid-cols-2 gap-2 text-xs">
-                            <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 space-y-0.5">
-                              <span className="text-[10px] font-bold text-slate-400 block uppercase">
+                            <div className="p-2.5 rounded-xl bg-[#f6f5f2] border border-[#e4dfd3] space-y-0.5">
+                              <span className="text-[10px] font-bold text-[#8a948f] block uppercase">
                                 {isTe ? 'పంట కాలవ్యవధి' : 'Duration'}
                               </span>
-                              <span className="font-extrabold text-slate-800 flex items-center gap-1">
-                                <Clock className="w-3.5 h-3.5 text-emerald-600" />
+                              <span className="font-extrabold text-[#255946] flex items-center gap-1">
+                                <Clock className="w-3.5 h-3.5 text-[#49a760]" />
                                 {v.durationDays} {t('days')}
                               </span>
                             </div>
 
-                            <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 space-y-0.5">
-                              <span className="text-[10px] font-bold text-slate-400 block uppercase">
+                            <div className="p-2.5 rounded-xl bg-[#f6f5f2] border border-[#e4dfd3] space-y-0.5">
+                              <span className="text-[10px] font-bold text-[#8a948f] block uppercase">
                                 {isTe ? 'మార్కెట్ డిమాండ్' : 'Market Buyers'}
                               </span>
-                              <span className="font-extrabold text-slate-800 flex items-center gap-1">
+                              <span className="font-extrabold text-[#255946] flex items-center gap-1">
                                 <Award className="w-3.5 h-3.5 text-blue-600" />
                                 {v.activeBuyerCount} {isTe ? 'కొనుగోలుదారులు' : 'Active Buyers'}
                               </span>
@@ -1160,7 +1160,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                         </div>
 
                         {/* Variety Actions */}
-                        <div className="space-y-2 pt-2 border-t border-slate-100">
+                        <div className="space-y-2 pt-2 border-t border-[#e4dfd3]">
                           {/* PRIMARY STEP TRANSITION: PROCEED TO STAGE 2 */}
                           <button
                             onClick={() => {
@@ -1169,7 +1169,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                               setActiveGuideStepIndex(0);
                               setCropGuideSubStage('guidance');
                             }}
-                            className="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-xs cursor-pointer"
+                            className="w-full py-2.5 px-4 rounded-xl bg-[#49a760] hover:bg-[#255946] text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-xs cursor-pointer"
                           >
                             <BookOpen className="w-4 h-4" />
                             <span>
@@ -1187,9 +1187,9 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                                 `${isTe ? selectedCrop.nameTe : selectedCrop.nameEn} - ${v.varietyName}`
                               );
                             }}
-                            className="w-full py-2 px-3 rounded-xl bg-slate-100 hover:bg-emerald-50 text-slate-800 hover:text-emerald-800 font-bold text-xs transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                            className="w-full py-2 px-3 rounded-xl bg-[#ece9e0] hover:bg-[#eef6f0] text-[#255946] hover:text-[#255946] font-bold text-xs transition-colors cursor-pointer flex items-center justify-center gap-1.5"
                           >
-                            <Sprout className="w-3.5 h-3.5 text-emerald-600" />
+                            <Sprout className="w-3.5 h-3.5 text-[#49a760]" />
                             <span>
                               {isTe
                                 ? 'ఈ రకం సాగును ప్రారంభించండి & హోమ్‌లో ట్రాక్ చేయండి'
@@ -1210,12 +1210,12 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             {cropGuideSubStage === 'guidance' && (
               <div className="space-y-6 animate-fadeIn">
                 {/* Stage 2 Active Crop Bar */}
-                <div className="bg-emerald-900 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-4">
+                <div className="bg-[#1f4e3d] text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-4">
                   <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
                       <button
                         onClick={() => setCropGuideSubStage('selection')}
-                        className="p-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white transition-colors cursor-pointer shrink-0"
+                        className="p-2 rounded-xl bg-[#255946] hover:bg-[#255946] text-white transition-colors cursor-pointer shrink-0"
                         title={isTe ? 'పంట ఎంపికకు తిరిగి వెళ్లండి' : 'Back to Crop Selection'}
                       >
                         <ArrowLeft className="w-5 h-5" />
@@ -1223,10 +1223,10 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                       <span className="text-4xl">{selectedCrop.icon}</span>
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-emerald-800 text-emerald-200">
+                          <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-[#255946] text-[#f7c35f]">
                             {isTe ? 'ఎంచుకున్న పంట' : 'Active Cultivation Guide'}
                           </span>
-                          <span className="text-xs text-emerald-300 font-bold">
+                          <span className="text-xs text-[#f7c35f] font-bold">
                             {currentFarmingGuide.totalDurationDays} {t('days')}
                           </span>
                         </div>
@@ -1244,7 +1244,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                           setSelectedVarietyId(e.target.value);
                           setActiveGuideStepIndex(0);
                         }}
-                        className="bg-emerald-950 text-white px-3 py-2 rounded-xl text-xs font-bold border border-emerald-700 outline-hidden cursor-pointer"
+                        className="bg-[#173a2d] text-white px-3 py-2 rounded-xl text-xs font-bold border border-[#2d6651] outline-hidden cursor-pointer"
                       >
                         {selectedCrop.varieties.map((v) => (
                           <option key={v.id} value={v.id}>
@@ -1261,7 +1261,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                             `${isTe ? selectedCrop.nameTe : selectedCrop.nameEn} - ${selectedVariety.varietyName}`
                           );
                         }}
-                        className="px-4 py-2 bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black rounded-xl text-xs transition-colors shadow-xs flex items-center gap-1.5 cursor-pointer"
+                        className="px-4 py-2 bg-[#f7c35f] hover:bg-[#ebb142] text-slate-950 font-black rounded-xl text-xs transition-colors shadow-xs flex items-center gap-1.5 cursor-pointer"
                       >
                         <Sprout className="w-4 h-4" />
                         <span>{isTe ? 'ఈ పంట సాగు ప్రారంభించండి' : 'Start Farming This Crop'}</span>
@@ -1273,16 +1273,16 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                           onSelectDiseaseAssistance(selectedCrop.id);
                           setActiveSection('disease-fertilizer-hub');
                         }}
-                        className="px-3.5 py-2 bg-emerald-800 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs transition-colors flex items-center gap-1.5 cursor-pointer"
+                        className="px-3.5 py-2 bg-[#255946] hover:bg-[#255946] text-white font-bold rounded-xl text-xs transition-colors flex items-center gap-1.5 cursor-pointer"
                       >
-                        <ShieldAlert className="w-4 h-4 text-emerald-300" />
+                        <ShieldAlert className="w-4 h-4 text-[#f7c35f]" />
                         <span>{isTe ? 'తెగుళ్ళు & ఎరువుల లభ్యత' : 'Disease & Fertilizer Hub'}</span>
                       </button>
 
                       {/* Fullscreen external view */}
                       <button
                         onClick={() => onSelectFarmingGuide(selectedCrop.id, selectedVariety.id)}
-                        className="p-2 bg-emerald-800 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs transition-colors cursor-pointer"
+                        className="p-2 bg-[#255946] hover:bg-[#255946] text-white font-bold rounded-xl text-xs transition-colors cursor-pointer"
                         title={isTe ? 'పూర్తి స్క్రీన్ గైడ్ తెరవండి' : 'Open Full Screen Guide'}
                       >
                         <ExternalLink className="w-4 h-4" />
@@ -1293,12 +1293,12 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
                 {/* 4 Overview Agronomic Metric Cards */}
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                  <div className="p-4 rounded-xl bg-emerald-50/80 border border-emerald-100 text-xs space-y-1">
-                    <div className="flex items-center gap-1.5 font-bold text-emerald-800">
-                      <Calendar className="w-4 h-4 text-emerald-600" />
+                  <div className="p-4 rounded-xl bg-[#eef6f0] border border-[#dce8de] text-xs space-y-1">
+                    <div className="flex items-center gap-1.5 font-bold text-[#255946]">
+                      <Calendar className="w-4 h-4 text-[#49a760]" />
                       <span>{t('totalDuration')}</span>
                     </div>
-                    <span className="text-base font-extrabold text-slate-900 block">
+                    <span className="text-base font-extrabold text-[#1f2c27] block">
                       {currentFarmingGuide.totalDurationDays} {t('days')}
                     </span>
                   </div>
@@ -1308,7 +1308,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                       <Award className="w-4 h-4 text-blue-600" />
                       <span>{t('expectedYield')}</span>
                     </div>
-                    <span className="text-base font-extrabold text-slate-900 block">
+                    <span className="text-base font-extrabold text-[#1f2c27] block">
                       {isTe
                         ? currentFarmingGuide.expectedYieldPerAcreTe
                         : currentFarmingGuide.expectedYieldPerAcreEn}
@@ -1320,7 +1320,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                       <Sprout className="w-4 h-4 text-amber-600" />
                       <span>{t('idealSoil')}</span>
                     </div>
-                    <span className="text-xs font-medium text-slate-700 block line-clamp-2">
+                    <span className="text-xs font-medium text-[#255946] block line-clamp-2">
                       {isTe ? currentFarmingGuide.idealSoilTe : currentFarmingGuide.idealSoilEn}
                     </span>
                   </div>
@@ -1330,7 +1330,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                       <Droplets className="w-4 h-4 text-purple-600" />
                       <span>{t('waterRequirement')}</span>
                     </div>
-                    <span className="text-xs font-medium text-slate-700 block line-clamp-2">
+                    <span className="text-xs font-medium text-[#255946] block line-clamp-2">
                       {isTe
                         ? currentFarmingGuide.waterRequirementTe
                         : currentFarmingGuide.waterRequirementEn}
@@ -1339,13 +1339,13 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                 </div>
 
                 {/* 12-STEP CULTIVATION TIMELINE NAVIGATOR */}
-                <div className="bg-white rounded-2xl p-6 shadow-xs border border-slate-200 space-y-4">
+                <div className="bg-white rounded-2xl p-6 shadow-xs border border-[#e4dfd3] space-y-4">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h3 className="text-lg font-extrabold text-slate-900">
+                      <h3 className="text-lg font-extrabold text-[#1f2c27]">
                         {isTe ? '12-దశల సమగ్ర సాగు షెడ్యూల్' : '12-Step Cultivation Schedule'}
                       </h3>
-                      <span className="text-xs text-slate-500">
+                      <span className="text-xs text-[#68746f]">
                         {isTe
                           ? `ప్రస్తుతం: దశ ${activeGuideStepIndex + 1} / ${currentFarmingGuide.steps.length}`
                           : `Currently viewing: Stage ${activeGuideStepIndex + 1} of ${currentFarmingGuide.steps.length}`}
@@ -1356,7 +1356,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                       <button
                         disabled={activeGuideStepIndex === 0}
                         onClick={() => setActiveGuideStepIndex((prev) => Math.max(0, prev - 1))}
-                        className="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-slate-700 disabled:opacity-40 hover:bg-slate-50 transition-colors cursor-pointer"
+                        className="px-3 py-1.5 rounded-lg border border-[#e4dfd3] text-xs font-bold text-[#255946] disabled:opacity-40 hover:bg-[#f6f5f2] transition-colors cursor-pointer"
                       >
                         {isTe ? '← మునుపటి దశ' : '← Previous'}
                       </button>
@@ -1367,7 +1367,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                             Math.min(currentFarmingGuide.steps.length - 1, prev + 1)
                           )
                         }
-                        className="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold disabled:opacity-40 hover:bg-emerald-700 transition-colors cursor-pointer"
+                        className="px-3 py-1.5 rounded-lg bg-[#49a760] text-white text-xs font-bold disabled:opacity-40 hover:bg-[#255946] transition-colors cursor-pointer"
                       >
                         {isTe ? 'తదుపరి దశ →' : 'Next Step →'}
                       </button>
@@ -1384,8 +1384,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                           onClick={() => setActiveGuideStepIndex(idx)}
                           className={`px-3 py-2 rounded-xl text-xs font-bold shrink-0 transition-all cursor-pointer flex items-center gap-1.5 ${
                             isActive
-                              ? 'bg-emerald-600 text-white shadow-sm'
-                              : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                              ? 'bg-[#49a760] text-white shadow-sm'
+                              : 'bg-[#ece9e0] text-[#255946] hover:bg-[#e4dfd3]'
                           }`}
                         >
                           <span className="opacity-75">
@@ -1400,22 +1400,22 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
                 {/* ACTIVE STEP DETAILED CARD WITH FIELD PHOTO */}
                 {currentFarmingGuide.steps[activeGuideStepIndex] && (
-                  <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-slate-200 space-y-6">
+                  <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-[#e4dfd3] space-y-6">
                     {/* Step Title & Duration Header */}
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e4dfd3] pb-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 rounded-xl bg-emerald-600 text-white font-black text-xl flex items-center justify-center shrink-0">
+                        <div className="w-12 h-12 rounded-xl bg-[#49a760] text-white font-black text-xl flex items-center justify-center shrink-0">
                           {currentFarmingGuide.steps[activeGuideStepIndex].stepNumber < 10
                             ? `0${currentFarmingGuide.steps[activeGuideStepIndex].stepNumber}`
                             : currentFarmingGuide.steps[activeGuideStepIndex].stepNumber}
                         </div>
                         <div>
-                          <h3 className="text-xl font-extrabold text-slate-900">
+                          <h3 className="text-xl font-extrabold text-[#1f2c27]">
                             {isTe
                               ? currentFarmingGuide.steps[activeGuideStepIndex].titleTe
                               : currentFarmingGuide.steps[activeGuideStepIndex].titleEn}
                           </h3>
-                          <span className="text-xs text-emerald-700 font-bold flex items-center gap-1 mt-0.5">
+                          <span className="text-xs text-[#255946] font-bold flex items-center gap-1 mt-0.5">
                             <Clock className="w-3.5 h-3.5" />
                             {isTe
                               ? currentFarmingGuide.steps[activeGuideStepIndex].durationTe
@@ -1425,14 +1425,14 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                       </div>
 
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-bold text-slate-400">
+                        <span className="text-xs font-bold text-[#8a948f]">
                           {isTe ? 'దశల పురోగతి:' : 'Cultivation Progress:'} {activeGuideStepIndex + 1} / {currentFarmingGuide.steps.length}
                         </span>
                       </div>
                     </div>
 
                     {/* Step Description */}
-                    <p className="text-sm text-slate-700 leading-relaxed font-medium">
+                    <p className="text-sm text-[#255946] leading-relaxed font-medium">
                       {isTe
                         ? currentFarmingGuide.steps[activeGuideStepIndex].descriptionTe
                         : currentFarmingGuide.steps[activeGuideStepIndex].descriptionEn}
@@ -1441,15 +1441,15 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                     {/* Field Visual Reference Photo for Stage */}
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-extrabold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                          <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                        <span className="text-xs font-extrabold text-[#255946] uppercase tracking-wider flex items-center gap-1.5">
+                          <CheckCircle2 className="w-4 h-4 text-[#49a760]" />
                           <span>{isTe ? 'ఈ దశ ఫీల్డ్ దృశ్య ఫోటో (Visual Reference)' : 'Field Stage Visual Reference Photo'}</span>
                         </span>
-                        <span className="text-[11px] font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
+                        <span className="text-[11px] font-bold text-[#255946] bg-[#eef6f0] px-2 py-0.5 rounded-md border border-[#c8decb]">
                           {isTe ? 'సరైన ఫీల్డ్ పరిస్థితి' : 'Recommended Field Condition'}
                         </span>
                       </div>
-                      <div className="relative rounded-2xl overflow-hidden h-64 sm:h-80 w-full border border-slate-200 bg-slate-100 group shadow-xs">
+                      <div className="relative rounded-2xl overflow-hidden h-64 sm:h-80 w-full border border-[#e4dfd3] bg-[#ece9e0] group shadow-xs">
                         <img
                           key={`${currentFarmingGuide.varietyId}_step_${activeGuideStepIndex}`}
                           src={
@@ -1466,7 +1466,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent flex items-end p-4 sm:p-5">
                           <div className="text-white">
-                            <span className="text-xs font-extrabold text-emerald-300 block uppercase tracking-wide">
+                            <span className="text-xs font-extrabold text-[#f7c35f] block uppercase tracking-wide">
                               {isTe
                                 ? `దశ ${currentFarmingGuide.steps[activeGuideStepIndex].stepNumber}: ${currentFarmingGuide.steps[activeGuideStepIndex].titleTe}`
                                 : `Stage ${currentFarmingGuide.steps[activeGuideStepIndex].stepNumber}: ${currentFarmingGuide.steps[activeGuideStepIndex].titleEn}`}
@@ -1484,21 +1484,21 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                     {/* CORRECT WAY TO EXECUTE & MISTAKES TO AVOID SECTION */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {/* Box 1: The Correct Method */}
-                      <div className="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2.5 shadow-xs">
+                      <div className="p-5 rounded-2xl bg-[#eef6f0] border border-[#c8decb] space-y-2.5 shadow-xs">
                         <div className="flex items-center gap-2">
-                          <div className="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                          <div className="w-7 h-7 rounded-lg bg-[#49a760] text-white flex items-center justify-center shrink-0">
                             <CheckCircle2 className="w-4 h-4" />
                           </div>
                           <div>
-                            <h4 className="text-xs font-extrabold uppercase tracking-wider text-emerald-900">
+                            <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#255946]">
                               {isTe ? 'సరైన పద్ధతి (Correct Way To Do)' : 'How To Do It The Correct Way'}
                             </h4>
-                            <span className="text-[11px] text-emerald-700 font-medium">
+                            <span className="text-[11px] text-[#255946] font-medium">
                               {isTe ? 'క్షేత్రస్థాయిలో పాటించవలసిన విధానం' : 'Standard Field Protocol'}
                             </span>
                           </div>
                         </div>
-                        <p className="text-xs text-slate-800 leading-relaxed font-medium bg-white/80 p-3 rounded-xl border border-emerald-100">
+                        <p className="text-xs text-[#255946] leading-relaxed font-medium bg-white/80 p-3 rounded-xl border border-[#dce8de]">
                           {isTe
                             ? currentFarmingGuide.steps[activeGuideStepIndex].correctMethodTe ||
                               currentFarmingGuide.steps[activeGuideStepIndex].descriptionTe
@@ -1522,7 +1522,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                             </span>
                           </div>
                         </div>
-                        <p className="text-xs text-slate-800 leading-relaxed font-medium bg-white/80 p-3 rounded-xl border border-amber-100">
+                        <p className="text-xs text-[#255946] leading-relaxed font-medium bg-white/80 p-3 rounded-xl border border-amber-100">
                           {isTe
                             ? currentFarmingGuide.steps[activeGuideStepIndex].mistakesToAvoidTe ||
                               (isTe ? 'సరైన మోతాదు మరియు సమయాన్ని తప్పక పాటించండి.' : 'Follow exact timing and recommended dosage.')
@@ -1534,8 +1534,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
                     {/* Key Practices & Checklist */}
                     <div className="space-y-3">
-                      <h4 className="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                      <h4 className="text-sm font-extrabold text-[#1f2c27] flex items-center gap-1.5">
+                        <CheckCircle2 className="w-4 h-4 text-[#49a760]" />
                         <span>{isTe ? 'ఈ దశలో ముఖ్యమైన వ్యవసాయ పనులు' : 'Key Field Practices & Action Items'}</span>
                       </h4>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1545,9 +1545,9 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                         ).map((practice, pIdx) => (
                           <div
                             key={pIdx}
-                            className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-2.5 text-xs text-slate-800"
+                            className="p-3 rounded-xl bg-[#f6f5f2] border border-[#e4dfd3] flex items-start gap-2.5 text-xs text-[#255946]"
                           >
-                            <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center shrink-0 mt-0.5 text-[11px]">
+                            <span className="w-5 h-5 rounded-full bg-[#e3f1e7] text-[#255946] font-bold flex items-center justify-center shrink-0 mt-0.5 text-[11px]">
                               ✓
                             </span>
                             <span className="leading-relaxed font-medium">{practice}</span>
@@ -1557,10 +1557,10 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                     </div>
 
                     {/* Step Navigation Bottom Bar */}
-                    <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-slate-100">
+                    <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-[#e4dfd3]">
                       <button
                         onClick={() => setCropGuideSubStage('selection')}
-                        className="w-full sm:w-auto px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="w-full sm:w-auto px-4 py-2 rounded-xl border border-[#e4dfd3] text-xs font-bold text-[#255946] hover:bg-[#f6f5f2] transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                       >
                         <ArrowLeft className="w-3.5 h-3.5" />
                         <span>{isTe ? 'మరొక పంటను ఎంచుకోండి (Stage 1)' : 'Back to Crop Selection (Stage 1)'}</span>
@@ -1574,7 +1574,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                                 Math.min(currentFarmingGuide.steps.length - 1, prev + 1)
                               )
                             }
-                            className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                            className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#49a760] hover:bg-[#255946] text-white text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-1.5 cursor-pointer"
                           >
                             <span>
                               {isTe
@@ -1590,7 +1590,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                                 `${isTe ? selectedCrop.nameTe : selectedCrop.nameEn} - ${selectedVariety.varietyName}`
                               );
                             }}
-                            className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                            className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#49a760] hover:bg-[#255946] text-white text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-1.5 cursor-pointer"
                           >
                             <Sprout className="w-4 h-4" />
                             <span>
@@ -1633,12 +1633,12 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         {activeSection === 'crop-market-buy' && (
           <div className="space-y-6 animate-fadeIn">
             {/* Header */}
-            <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-slate-200 space-y-4">
+            <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-[#e4dfd3] space-y-4">
               <div>
-                <h2 className="text-2xl font-bold text-slate-900">
+                <h2 className="text-2xl font-bold text-[#1f2c27]">
                   {isTe ? 'పంట కొనుగోలు ఆఫర్ పోస్ట్ చేయండి' : 'Post Buying Requirement'}
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                <p className="text-xs sm:text-sm text-[#68746f] mt-1">
                   {isTe
                     ? 'మీకు కావలసిన పంట, పరిమాణం మరియు క్వింటాల్ రేటును పోస్ట్ చేయండి.'
                     : 'Specify the crop, target rate per quintal, and quantity you want to purchase.'}
@@ -1647,8 +1647,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
               {/* SUCCESS NOTIFICATION */}
               {reqSubmitSuccess && (
-                <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-center gap-2 text-xs font-bold">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+                <div className="p-4 rounded-xl bg-[#eef6f0] border border-[#c8decb] text-[#255946] flex items-center gap-2 text-xs font-bold">
+                  <CheckCircle2 className="w-5 h-5 text-[#49a760]" />
                   <span>
                     {isTe
                       ? 'మీ కొనుగోలు ఆఫర్ విజయవంతంగా ప్రచురించబడింది!'
@@ -1658,23 +1658,23 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               )}
 
               {/* AUTO-ATTACHED ACCOUNT CONTACT DETAILS BANNER */}
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+              <div className="p-4 rounded-xl bg-[#f6f5f2] border border-[#e4dfd3] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                 <div className="space-y-0.5">
-                  <div className="flex items-center gap-1.5 font-bold text-slate-800">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                  <div className="flex items-center gap-1.5 font-bold text-[#255946]">
+                    <CheckCircle2 className="w-4 h-4 text-[#49a760]" />
                     <span>{isTe ? 'మీ సంప్రదింపు వివరాలు ఆటోమేటిక్‌గా జతచేయబడతాయి' : 'Account Details Auto-Attached'}</span>
                   </div>
-                  <p className="text-slate-500 text-xs">
+                  <p className="text-[#68746f] text-xs">
                     {isTe
                       ? 'రైతులు మిమ్మల్ని నేరుగా సంప్రదించడానికి మీ ఖాతా వివరాలు పోస్ట్‌తో వెళ్తాయి.'
                       : 'Your registered account details will be visible to farmers so they can contact you directly.'}
                   </p>
                 </div>
 
-                <div className="flex items-center gap-3 bg-white px-3 py-2 rounded-lg border border-slate-200 text-xs shrink-0">
-                  <span className="font-bold text-slate-800">{currentUser?.name || 'Buyer'}</span>
-                  <span className="text-emerald-700 font-bold">📞 {currentUser?.phone || '9848011222'}</span>
-                  <span className="text-slate-500">📍 {currentUser?.location || postDistrict}</span>
+                <div className="flex items-center gap-3 bg-white px-3 py-2 rounded-lg border border-[#e4dfd3] text-xs shrink-0">
+                  <span className="font-bold text-[#255946]">{currentUser?.name || 'Buyer'}</span>
+                  <span className="text-[#255946] font-bold">📞 {currentUser?.phone || '9848011222'}</span>
+                  <span className="text-[#68746f]">📍 {currentUser?.location || postDistrict}</span>
                 </div>
               </div>
 
@@ -1682,13 +1682,13 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               <form onSubmit={handleRequirementSubmit} className="space-y-4 pt-2">
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">
+                    <label className="block text-[11px] font-bold text-[#68746f] uppercase mb-1">
                       {isTe ? '1. పంట' : '1. Select Crop'}
                     </label>
                     <select
                       value={postCropId}
                       onChange={(e) => handlePostCropChange(e.target.value)}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-900 outline-hidden"
+                      className="w-full px-3 py-2 bg-[#f6f5f2] border border-[#e4dfd3] rounded-xl text-xs font-bold text-[#1f2c27] outline-hidden"
                     >
                       {mockCrops.map((c) => (
                         <option key={c.id} value={c.id}>
@@ -1699,13 +1699,13 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">
+                    <label className="block text-[11px] font-bold text-[#68746f] uppercase mb-1">
                       {isTe ? '2. పంట రకం' : '2. Variety'}
                     </label>
                     <select
                       value={postVarietyName}
                       onChange={(e) => setPostVarietyName(e.target.value)}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-900 outline-hidden"
+                      className="w-full px-3 py-2 bg-[#f6f5f2] border border-[#e4dfd3] rounded-xl text-xs font-bold text-[#1f2c27] outline-hidden"
                     >
                       {selectedPostCrop.varieties.map((v) => (
                         <option key={v.id} value={v.varietyName}>
@@ -1716,7 +1716,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">
+                    <label className="block text-[11px] font-bold text-[#68746f] uppercase mb-1">
                       {isTe ? '3. ఆఫర్ రేటు (₹/క్వింటాల్)' : '3. Offered Price (₹/Quintal)'}
                     </label>
                     <input
@@ -1724,12 +1724,12 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                       required
                       value={postOfferedPrice}
                       onChange={(e) => setPostOfferedPrice(Number(e.target.value))}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-900 outline-hidden"
+                      className="w-full px-3 py-2 bg-[#f6f5f2] border border-[#e4dfd3] rounded-xl text-xs font-bold text-[#1f2c27] outline-hidden"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">
+                    <label className="block text-[11px] font-bold text-[#68746f] uppercase mb-1">
                       {isTe ? '4. కావలసిన పరిమాణం (క్వింటాళ్ళు)' : '4. Required Quantity (Qtl)'}
                     </label>
                     <input
@@ -1737,20 +1737,20 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                       required
                       value={postQuantity}
                       onChange={(e) => setPostQuantity(Number(e.target.value))}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-900 outline-hidden"
+                      className="w-full px-3 py-2 bg-[#f6f5f2] border border-[#e4dfd3] rounded-xl text-xs font-bold text-[#1f2c27] outline-hidden"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">
+                    <label className="block text-[11px] font-bold text-[#68746f] uppercase mb-1">
                       {isTe ? 'సేకరణ జిల్లా' : 'Procurement District'}
                     </label>
                     <select
                       value={postDistrict}
                       onChange={(e) => setPostDistrict(e.target.value)}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-900 outline-hidden"
+                      className="w-full px-3 py-2 bg-[#f6f5f2] border border-[#e4dfd3] rounded-xl text-xs font-bold text-[#1f2c27] outline-hidden"
                     >
                       {ALL_DISTRICTS.map((d) => (
                         <option key={d} value={d}>
@@ -1761,20 +1761,20 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">
+                    <label className="block text-[11px] font-bold text-[#68746f] uppercase mb-1">
                       {isTe ? 'సేకరణ కాలపరిమితి (రోజులు)' : 'Procurement Period (Days)'}
                     </label>
                     <input
                       type="number"
                       value={postReceivingDays}
                       onChange={(e) => setPostReceivingDays(Number(e.target.value))}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-900 outline-hidden"
+                      className="w-full px-3 py-2 bg-[#f6f5f2] border border-[#e4dfd3] rounded-xl text-xs font-bold text-[#1f2c27] outline-hidden"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">
+                  <label className="block text-[11px] font-bold text-[#68746f] uppercase mb-1">
                     {isTe ? 'నాణ్యత నిబంధనలు / తేమ శాతం' : 'Quality Conditions & Specifications'}
                   </label>
                   <input
@@ -1782,14 +1782,14 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                     value={postQualitySpecs}
                     onChange={(e) => setPostQualitySpecs(e.target.value)}
                     placeholder="E.g. Moisture < 14%, clean grain"
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-900 outline-hidden"
+                    className="w-full px-3 py-2 bg-[#f6f5f2] border border-[#e4dfd3] rounded-xl text-xs font-semibold text-[#1f2c27] outline-hidden"
                   />
                 </div>
 
                 <div className="flex items-center justify-end gap-3 pt-2">
                   <button
                     type="submit"
-                    className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md transition-all flex items-center gap-2 cursor-pointer"
+                    className="px-6 py-2.5 rounded-xl bg-[#49a760] hover:bg-[#255946] text-white font-bold text-xs shadow-md transition-all flex items-center gap-2 cursor-pointer"
                   >
                     <PlusCircle className="w-4 h-4" />
                     <span>{isTe ? 'కొనుగోలు ఆఫర్‌ను ప్రచురించండి' : 'Publish Buying Offer'}</span>
@@ -1799,13 +1799,13 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             </div>
 
             {/* MY PUBLISHED BUYING REQUIREMENTS */}
-            <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-slate-200 space-y-4">
-              <h3 className="text-lg font-extrabold text-slate-900">
+            <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-[#e4dfd3] space-y-4">
+              <h3 className="text-lg font-extrabold text-[#1f2c27]">
                 {isTe ? 'మీరు ప్రచురించిన కొనుగోలు ఆఫర్లు' : 'Your Active Procurement Offers'}
               </h3>
 
               {myBuyerDemands.length === 0 ? (
-                <p className="text-xs text-slate-500 italic">
+                <p className="text-xs text-[#68746f] italic">
                   {isTe
                     ? 'మీరు ఇంకా కొనుగోలు ఆఫర్లేవీ ప్రచురించలేదు. పైన ఉన్న ఫారమ్‌ను ఉపయోగించండి.'
                     : 'You have not posted any buying demands yet. Use the form above.'}
@@ -1815,30 +1815,30 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                   {myBuyerDemands.map((item) => (
                     <div
                       key={item.id}
-                      className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                      className="p-4 rounded-xl bg-[#f6f5f2] border border-[#e4dfd3] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                     >
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
-                          <span className="font-extrabold text-sm text-slate-900">
+                          <span className="font-extrabold text-sm text-[#1f2c27]">
                             {isTe ? item.cropNameTe : item.cropNameEn} ({item.varietyName})
                           </span>
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#e3f1e7] text-[#255946]">
                             {item.status}
                           </span>
                         </div>
-                        <p className="text-xs text-slate-600">
+                        <p className="text-xs text-[#68746f]">
                           Rate: <strong>₹{item.offeredPricePerQuintal}/Qtl</strong> • Quantity:{' '}
                           <strong>{item.requiredQuantityQuintals} Qtl</strong> • District:{' '}
                           <strong>{item.procurementDistrict}</strong>
                         </p>
-                        <div className="flex flex-wrap items-center gap-3 pt-1 text-[11px] font-semibold text-slate-700">
-                          <span className="flex items-center gap-1 text-emerald-800">
+                        <div className="flex flex-wrap items-center gap-3 pt-1 text-[11px] font-semibold text-[#255946]">
+                          <span className="flex items-center gap-1 text-[#255946]">
                             👤 {item.buyerName}
                           </span>
-                          <span className="flex items-center gap-1 text-emerald-800">
+                          <span className="flex items-center gap-1 text-[#255946]">
                             📞 {item.contactPhone}
                           </span>
-                          <span className="flex items-center gap-1 text-slate-500">
+                          <span className="flex items-center gap-1 text-[#68746f]">
                             📍 {item.buyerLocation || item.procurementDistrict}
                           </span>
                         </div>
@@ -1847,7 +1847,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                       <div className="flex items-center gap-2">
                         <button
                           onClick={() => onDeleteRequirement(item.id)}
-                          className="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                          className="p-2 rounded-lg text-[#8a948f] hover:text-rose-600 hover:bg-rose-50 transition-colors"
                           title="Delete Requirement"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -1860,13 +1860,13 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             </div>
 
             {/* ALL ACTIVE MARKET PROCUREMENT DEMANDS */}
-            <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-slate-200 space-y-4">
+            <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-[#e4dfd3] space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-lg font-extrabold text-slate-900">
+                  <h3 className="text-lg font-extrabold text-[#1f2c27]">
                     {isTe ? 'మార్కెట్‌లో ఉన్న అన్ని కొనుగోలు ఆఫర్లు' : 'All Active Market Procurement Demands'}
                   </h3>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[#68746f]">
                     {isTe
                       ? 'మొత్తం రిజిస్టర్డ్ కొనుగోలుదారులు మరియు ట్రేడర్ల ద్వారా ప్రచురించబడిన డిమాండ్లు.'
                       : 'Live demands published by verified buyers across all districts.'}
@@ -1878,7 +1878,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               </div>
 
               {buyerRequirements.length === 0 ? (
-                <p className="text-xs text-slate-500 italic py-4">
+                <p className="text-xs text-[#68746f] italic py-4">
                   {isTe
                     ? 'ప్రస్తుతం మార్కెట్‌లో కొనుగోలు ఆఫర్లేవీ లేవు. పైన ఉన్న ఫారమ్‌ను ఉపయోగించి మొదటి ఆఫర్‌ను ప్రచురించండి.'
                     : 'No procurement demands listed in the market yet. Use the form above to publish the first demand!'}
@@ -1896,12 +1896,12 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                         className={`p-4 rounded-xl border flex flex-col justify-between gap-3 ${
                           isMyReq
                             ? 'bg-amber-50/50 border-amber-300'
-                            : 'bg-slate-50 border-slate-200'
+                            : 'bg-[#f6f5f2] border-[#e4dfd3]'
                         }`}
                       >
                         <div className="space-y-1">
                           <div className="flex items-center justify-between gap-2">
-                            <span className="font-extrabold text-sm text-slate-900">
+                            <span className="font-extrabold text-sm text-[#1f2c27]">
                               {isTe ? item.cropNameTe : item.cropNameEn} ({item.varietyName})
                             </span>
                             {isMyReq && (
@@ -1910,18 +1910,18 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                               </span>
                             )}
                           </div>
-                          <p className="text-xs text-slate-600">
-                            Offered Rate: <strong className="text-emerald-700">₹{item.offeredPricePerQuintal}/Qtl</strong> • Quantity:{' '}
+                          <p className="text-xs text-[#68746f]">
+                            Offered Rate: <strong className="text-[#255946]">₹{item.offeredPricePerQuintal}/Qtl</strong> • Quantity:{' '}
                             <strong>{item.requiredQuantityQuintals} Qtl</strong>
                           </p>
-                          <p className="text-xs text-slate-500">
+                          <p className="text-xs text-[#68746f]">
                             📍 {item.procurementDistrict} • Quality: "{item.qualitySpecsEn}"
                           </p>
-                          <div className="pt-2 border-t border-slate-200/70 text-xs text-slate-700">
-                            <p className="font-bold text-slate-900">
+                          <div className="pt-2 border-t border-[#e4dfd3] text-xs text-[#255946]">
+                            <p className="font-bold text-[#1f2c27]">
                               🏢 {item.buyerCompany} ({item.buyerName})
                             </p>
-                            <p className="font-bold text-emerald-800">
+                            <p className="font-bold text-[#255946]">
                               📞 {item.contactPhone}
                             </p>
                           </div>
@@ -1952,13 +1952,13 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         {activeSection === 'disease-fertilizer-hub' && (
           <div className="space-y-6 animate-fadeIn">
             {/* Header */}
-            <div className="bg-white rounded-2xl p-4 sm:p-6 lg:p-8 shadow-xs border border-slate-200 space-y-4">
+            <div className="bg-white rounded-2xl p-4 sm:p-6 lg:p-8 shadow-xs border border-[#e4dfd3] space-y-4">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#1f2c27]">
                     {isTe ? 'తెగుళ్ళ నివారణ & ఎరువులు' : 'Crop Disease & Remedies'}
                   </h2>
-                  <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                  <p className="text-xs sm:text-sm text-[#68746f] mt-1">
                     {isTe
                       ? 'ఫోటోలతో తెగుళ్ళను గుర్తించి, సరిపోయే మందులు మరియు షాపులలో లభ్యతను చూడండి.'
                       : 'Diagnose crop diseases with field photos and check in-stock remedies.'}
@@ -1966,13 +1966,13 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                 </div>
 
                 {/* Stock filter */}
-                <div className="flex flex-wrap sm:flex-nowrap items-center gap-1.5 bg-slate-100 p-1.5 rounded-xl text-xs font-bold self-start md:self-auto">
+                <div className="flex flex-wrap sm:flex-nowrap items-center gap-1.5 bg-[#ece9e0] p-1.5 rounded-xl text-xs font-bold self-start md:self-auto">
                   <button
                     onClick={() => setShowOnlyInStockRemedies(true)}
                     className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer text-xs ${
                       showOnlyInStockRemedies
-                        ? 'bg-emerald-600 text-white shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
+                        ? 'bg-[#49a760] text-white shadow-xs'
+                        : 'text-[#68746f] hover:text-[#1f2c27]'
                     }`}
                   >
                     {isTe ? 'అందుబాటులో ఉన్నవి మాత్రమే' : 'In-Stock Only'}
@@ -1981,8 +1981,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                     onClick={() => setShowOnlyInStockRemedies(false)}
                     className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer text-xs ${
                       !showOnlyInStockRemedies
-                        ? 'bg-slate-800 text-white shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
+                        ? 'bg-[#255946] text-white shadow-xs'
+                        : 'text-[#68746f] hover:text-[#1f2c27]'
                     }`}
                   >
                     {isTe ? 'అన్ని ఉత్పత్తులు' : 'All Products'}
@@ -1991,8 +1991,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               </div>
 
               {/* Crop Selector Tabs / Pills */}
-              <div className="space-y-2 pt-2 border-t border-slate-100">
-                <label className="block text-[11px] font-bold text-slate-500 uppercase">
+              <div className="space-y-2 pt-2 border-t border-[#e4dfd3]">
+                <label className="block text-[11px] font-bold text-[#68746f] uppercase">
                   1. {isTe ? 'పంటను ఎంచుకోండి:' : '1. Select Crop:'}
                 </label>
                 <div className="flex items-center gap-2 overflow-x-auto pb-1.5 scrollbar-thin">
@@ -2011,8 +2011,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                         }}
                         className={`px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 whitespace-nowrap transition-all cursor-pointer shrink-0 ${
                           isSelected
-                            ? 'bg-emerald-700 text-white shadow-sm ring-2 ring-emerald-500/50'
-                            : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                            ? 'bg-[#255946] text-white shadow-sm ring-2 ring-[#49a760]/40'
+                            : 'bg-[#ece9e0] hover:bg-[#e4dfd3] text-[#255946]'
                         }`}
                       >
                         <span className="text-base leading-none">{c.icon}</span>
@@ -2024,14 +2024,14 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               </div>
 
               {/* Related Diseases for Selected Crop - Visual Cards with Relevant Field Photos */}
-              <div className="space-y-2 pt-2 border-t border-slate-100">
+              <div className="space-y-2 pt-2 border-t border-[#e4dfd3]">
                 <div className="flex items-center justify-between">
-                  <label className="block text-[11px] font-bold text-slate-600 uppercase">
+                  <label className="block text-[11px] font-bold text-[#68746f] uppercase">
                     2. {isTe
                       ? `${mockCrops.find((c) => c.id === diseaseCropId)?.nameTe || 'పంట'} సంబంధిత తెగుళ్ళు:`
                       : `Diseases Documented for ${mockCrops.find((c) => c.id === diseaseCropId)?.nameEn || 'Crop'}:`}
                   </label>
-                  <span className="text-[11px] font-semibold text-slate-400">
+                  <span className="text-[11px] font-semibold text-[#8a948f]">
                     {currentCropDiseases.length} {isTe ? 'తెగుళ్ళు' : 'diseases available'}
                   </span>
                 </div>
@@ -2045,14 +2045,14 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                         onClick={() => setSelectedDiseaseId(d.id)}
                         className={`p-3 rounded-xl border transition-all cursor-pointer flex items-center gap-3 ${
                           isSelected
-                            ? 'bg-emerald-50 border-emerald-500 ring-2 ring-emerald-400/40 shadow-xs'
-                            : 'bg-slate-50 hover:bg-white border-slate-200 hover:border-slate-300'
+                            ? 'bg-[#eef6f0] border-[#49a760] ring-2 ring-[#49a760]/40 shadow-xs'
+                            : 'bg-[#f6f5f2] hover:bg-white border-[#e4dfd3] hover:border-[#d3ccc0]'
                         }`}
                       >
                         <img
                           src={d.image}
                           alt={d.diseaseNameEn}
-                          className="w-14 h-14 rounded-lg object-cover border border-slate-200 shrink-0"
+                          className="w-14 h-14 rounded-lg object-cover border border-[#e4dfd3] shrink-0"
                           onError={(e) => {
                             e.currentTarget.src =
                               'https://images.unsplash.com/photo-1585314062340-f1a5a7c9328d?auto=format&fit=crop&q=80&w=200';
@@ -2068,10 +2068,10 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                           >
                             {d.severity} severity
                           </span>
-                          <h4 className="text-xs font-bold text-slate-900 leading-snug truncate">
+                          <h4 className="text-xs font-bold text-[#1f2c27] leading-snug truncate">
                             {isTe ? d.diseaseNameTe : d.diseaseNameEn}
                           </h4>
-                          <span className="text-[10px] text-slate-500 font-medium block truncate">
+                          <span className="text-[10px] text-[#68746f] font-medium block truncate">
                             {isSelected
                               ? isTe
                                 ? '✓ ప్రస్తుతం ఎంచుకోబడింది'
@@ -2089,13 +2089,13 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             </div>
 
             {/* DISEASE DIAGNOSIS CARD WITH HIGH-RES FIELD PHOTO */}
-            <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-slate-200 space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+            <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-[#e4dfd3] space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#e4dfd3] pb-4">
                 <div>
                   <span className="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-md bg-rose-50 text-rose-700 border border-rose-200 tracking-wider">
                     {isTe ? 'వ్యాధి నిర్ధారణ' : 'Disease Diagnosis'}
                   </span>
-                  <h3 className="text-2xl font-extrabold text-slate-900 mt-2">
+                  <h3 className="text-2xl font-extrabold text-[#1f2c27] mt-2">
                     {isTe ? activeDiseaseObj.diseaseNameTe : activeDiseaseObj.diseaseNameEn}
                   </h3>
                 </div>
@@ -2107,7 +2107,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
               {/* High-Resolution Field Visual Photo */}
               {activeDiseaseObj.image && (
-                <div className="relative rounded-2xl overflow-hidden h-64 sm:h-80 w-full border border-slate-200 shadow-xs">
+                <div className="relative rounded-2xl overflow-hidden h-64 sm:h-80 w-full border border-[#e4dfd3] shadow-xs">
                   <img
                     key={activeDiseaseObj.id}
                     src={activeDiseaseObj.image}
@@ -2120,7 +2120,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950/85 via-slate-900/40 to-transparent p-4 text-white">
-                    <span className="text-[11px] font-bold text-emerald-300 uppercase tracking-wider block">
+                    <span className="text-[11px] font-bold text-[#f7c35f] uppercase tracking-wider block">
                       {isTe ? 'క్షేత్రస్థాయి వ్యాధి లక్షణాల ఫోటో' : 'Field Visual Symptom Identification Photo'}
                     </span>
                     <span className="text-sm font-semibold">
@@ -2132,12 +2132,12 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
               {/* Symptoms & Preventive Control Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
-                  <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
+                <div className="p-5 rounded-xl bg-[#f6f5f2] border border-[#e4dfd3] space-y-3">
+                  <h4 className="text-xs font-bold text-[#1f2c27] uppercase tracking-wider flex items-center gap-2">
                     <AlertCircle className="w-4 h-4 text-rose-600" />
                     <span>{t('symptoms')}</span>
                   </h4>
-                  <ul className="space-y-2 text-xs text-slate-700 font-medium">
+                  <ul className="space-y-2 text-xs text-[#255946] font-medium">
                     {(isTe ? activeDiseaseObj.symptomsTe : activeDiseaseObj.symptomsEn).map(
                       (sym, i) => (
                         <li key={i} className="flex items-start gap-2">
@@ -2149,16 +2149,16 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                   </ul>
                 </div>
 
-                <div className="p-5 rounded-xl bg-emerald-50/50 border border-emerald-100 space-y-3">
-                  <h4 className="text-xs font-bold text-emerald-900 uppercase tracking-wider flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                <div className="p-5 rounded-xl bg-[#eef6f0] border border-[#dce8de] space-y-3">
+                  <h4 className="text-xs font-bold text-[#255946] uppercase tracking-wider flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-[#49a760]" />
                     <span>{t('preventiveControl')}</span>
                   </h4>
-                  <ul className="space-y-2 text-xs text-slate-700 font-medium">
+                  <ul className="space-y-2 text-xs text-[#255946] font-medium">
                     {(isTe ? activeDiseaseObj.preventionTe : activeDiseaseObj.preventionEn).map(
                       (prev, i) => (
                         <li key={i} className="flex items-start gap-2">
-                          <span className="text-emerald-600 font-bold">•</span>
+                          <span className="text-[#49a760] font-bold">•</span>
                           <span>{prev}</span>
                         </li>
                       )
@@ -2168,22 +2168,22 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               </div>
 
               {/* Causes Notice */}
-              <div className="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 text-xs text-slate-700">
+              <div className="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 text-xs text-[#255946]">
                 <strong>{t('causes')}: </strong>
                 {isTe ? activeDiseaseObj.causesTe : activeDiseaseObj.causesEn}
               </div>
             </div>
 
             {/* FERTILIZERS / REMEDIES AVAILABLE IN STORES FOR THIS DISEASE */}
-            <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-slate-200 space-y-6">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+            <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-[#e4dfd3] space-y-6">
+              <div className="flex items-center justify-between border-b border-[#e4dfd3] pb-4">
                 <div>
-                  <h3 className="text-lg font-extrabold text-slate-900">
+                  <h3 className="text-lg font-extrabold text-[#1f2c27]">
                     {isTe
                       ? 'ఈ తెగులుకు సిఫార్సు చేయబడిన మందులు & విక్రేతల వద్ద లభ్యత'
                       : 'Recommended Fertilizers & Stock from Registered Sellers'}
                   </h3>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[#68746f]">
                     {isTe
                       ? 'విక్రేత ప్రచురించిన మందులు మాత్రమే ఇక్కడ కొనుగోలుకు అందుబాటులో ఉంటాయి.'
                       : 'Only products published by active sellers are listed with stock status.'}
@@ -2192,14 +2192,14 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               </div>
 
               {matchedRemedyProducts.length === 0 ? (
-                <div className="p-8 text-center bg-slate-50 rounded-2xl text-xs text-slate-500 space-y-2">
-                  <Package className="w-8 h-8 text-slate-400 mx-auto" />
+                <div className="p-8 text-center bg-[#f6f5f2] rounded-2xl text-xs text-[#68746f] space-y-2">
+                  <Package className="w-8 h-8 text-[#8a948f] mx-auto" />
                   <p className="font-bold">
                     {isTe
                       ? 'ప్రస్తుతం ఈ తెగులుకు ఎవరూ మందులను ప్రచురించలేదు'
                       : 'No seller has currently listed remedies for this specific disease.'}
                   </p>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-[#8a948f]">
                     {isTe
                       ? 'రైతులు కేవలం సమాచారాన్ని మాత్రమే తెలుసుకోగలరు; స్టాక్ ప్రచురిస్తేనే కొనుగోలు సాధ్యం.'
                       : 'Information is visible for guidance. Purchasing is only available when a seller publishes inventory.'}
@@ -2210,59 +2210,59 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                   {matchedRemedyProducts.map((prod) => (
                     <div
                       key={prod.id}
-                      className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-md transition-all flex flex-col justify-between space-y-4"
+                      className="p-5 rounded-2xl bg-white border border-[#e4dfd3] hover:border-[#49a760] hover:shadow-md transition-all flex flex-col justify-between space-y-4"
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2">
                           <span
                             className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
                               prod.isAvailable
-                                ? 'bg-emerald-100 text-emerald-800'
+                                ? 'bg-[#e3f1e7] text-[#255946]'
                                 : 'bg-rose-100 text-rose-800'
                             }`}
                           >
                             {prod.isAvailable ? '✓ In Stock' : 'Out of Stock'}
                           </span>
-                          <span className="text-xs font-black text-slate-900">
+                          <span className="text-xs font-black text-[#1f2c27]">
                             ₹{prod.pricePerUnit} / {prod.unit}
                           </span>
                         </div>
 
-                        <h4 className="text-base font-extrabold text-slate-900 mt-2">
+                        <h4 className="text-base font-extrabold text-[#1f2c27] mt-2">
                           {prod.productName}
                         </h4>
-                        <p className="text-xs text-slate-500">{prod.chemicalComposition}</p>
+                        <p className="text-xs text-[#68746f]">{prod.chemicalComposition}</p>
 
                         {/* Usage & Dosage instruction */}
-                        <div className="mt-3 p-2.5 rounded-lg bg-emerald-50/60 border border-emerald-100 text-[11px] text-slate-700">
-                          <span className="font-bold text-emerald-900 block">
+                        <div className="mt-3 p-2.5 rounded-lg bg-[#eef6f0] border border-[#dce8de] text-[11px] text-[#255946]">
+                          <span className="font-bold text-[#255946] block">
                             {isTe ? 'వాడే విధానం:' : 'Dosage & Application:'}
                           </span>
                           {isTe ? prod.dosageInstructionsTe : prod.dosageInstructionsEn}
                         </div>
 
                         {/* Seller Store Details */}
-                        <div className="mt-3 text-xs text-slate-600 space-y-0.5">
-                          <p className="font-bold text-slate-800 flex items-center gap-1.5">
-                            <Store className="w-3.5 h-3.5 text-emerald-600" />
+                        <div className="mt-3 text-xs text-[#68746f] space-y-0.5">
+                          <p className="font-bold text-[#255946] flex items-center gap-1.5">
+                            <Store className="w-3.5 h-3.5 text-[#49a760]" />
                             {prod.shopName}
                           </p>
-                          <p className="text-slate-500">📍 {prod.sellerLocation}</p>
+                          <p className="text-[#68746f]">📍 {prod.sellerLocation}</p>
                         </div>
                       </div>
 
                       {/* Buy Action */}
-                      <div className="pt-2 border-t border-slate-100">
+                      <div className="pt-2 border-t border-[#e4dfd3]">
                         {prod.isAvailable ? (
                           <a
                             href={`tel:${prod.contactPhone}`}
-                            className="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-xs"
+                            className="w-full py-2.5 px-3 rounded-xl bg-[#49a760] hover:bg-[#255946] text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-xs"
                           >
                             <PhoneCall className="w-3.5 h-3.5" />
                             <span>{isTe ? 'విక్రేతకు కాల్ చేసి కొనండి' : 'Call Seller to Buy'}</span>
                           </a>
                         ) : (
-                          <div className="w-full py-2 px-3 rounded-xl bg-slate-100 text-slate-400 font-bold text-xs text-center">
+                          <div className="w-full py-2 px-3 rounded-xl bg-[#ece9e0] text-[#8a948f] font-bold text-xs text-center">
                             {isTe ? 'ప్రస్తుతం స్టాక్ లేదు (సమాచారం మాత్రమే)' : 'Out of Stock (Info Only)'}
                           </div>
                         )}
@@ -2281,12 +2281,12 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         {activeSection === 'marketplace-inventory' && (
           <div className="space-y-6 animate-fadeIn">
             {/* Header */}
-            <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-slate-200 space-y-4">
+            <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-[#e4dfd3] space-y-4">
               <div>
-                <h2 className="text-2xl font-bold text-slate-900">
+                <h2 className="text-2xl font-bold text-[#1f2c27]">
                   {isTe ? 'ఎరువుల అమ్మకాలు & ఇన్వెంటరీ' : 'Fertilizer Inventory'}
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                <p className="text-xs sm:text-sm text-[#68746f] mt-1">
                   {isTe
                     ? 'మీ షాపులో ఉన్న ఎరువులను జాబితా చేయండి మరియు లభ్యతను నిర్వహించండి.'
                     : 'List chemical and organic farm inputs, and manage in-stock status.'}
@@ -2295,8 +2295,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
               {/* SUCCESS BANNER */}
               {prodSubmitSuccess && (
-                <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-center gap-2 text-xs font-bold">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+                <div className="p-4 rounded-xl bg-[#eef6f0] border border-[#c8decb] text-[#255946] flex items-center gap-2 text-xs font-bold">
+                  <CheckCircle2 className="w-5 h-5 text-[#49a760]" />
                   <span>
                     {isTe
                       ? 'ఉత్పత్తి విజయవంతంగా ఇన్వెంటరీలో చేర్చబడింది! రైతులు దీనిని చూడగలరు.'
@@ -2309,7 +2309,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               <form onSubmit={handleProductSubmit} className="space-y-4 pt-2">
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">
+                    <label className="block text-[11px] font-bold text-[#68746f] uppercase mb-1">
                       {isTe ? 'ఉత్పత్తి పేరు' : 'Product Name'}
                     </label>
                     <input
@@ -2318,12 +2318,12 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                       placeholder="E.g. Saaf Fungicide"
                       value={newProdName}
                       onChange={(e) => setNewProdName(e.target.value)}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-900 outline-hidden"
+                      className="w-full px-3 py-2 bg-[#f6f5f2] border border-[#e4dfd3] rounded-xl text-xs font-bold text-[#1f2c27] outline-hidden"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">
+                    <label className="block text-[11px] font-bold text-[#68746f] uppercase mb-1">
                       {isTe ? 'రసాయన కూర్పు (Composition)' : 'Chemical Composition'}
                     </label>
                     <input
@@ -2331,12 +2331,12 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                       placeholder="E.g. Carbendazim 12% + Mancozeb 63%"
                       value={newComposition}
                       onChange={(e) => setNewComposition(e.target.value)}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-900 outline-hidden"
+                      className="w-full px-3 py-2 bg-[#f6f5f2] border border-[#e4dfd3] rounded-xl text-xs font-semibold text-[#1f2c27] outline-hidden"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">
+                    <label className="block text-[11px] font-bold text-[#68746f] uppercase mb-1">
                       {isTe ? 'వర్గం' : 'Category'}
                     </label>
                     <select
@@ -2344,7 +2344,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                       onChange={(e) =>
                         setNewCategory(e.target.value as FertilizerProduct['category'])
                       }
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-900 outline-hidden"
+                      className="w-full px-3 py-2 bg-[#f6f5f2] border border-[#e4dfd3] rounded-xl text-xs font-bold text-[#1f2c27] outline-hidden"
                     >
                       <option value="fungicide">{isTe ? 'శిలీంద్ర నాశిని (Fungicide)' : 'Fungicide'}</option>
                       <option value="pesticide">{isTe ? 'పురుగుమందు (Pesticide)' : 'Pesticide'}</option>
@@ -2357,13 +2357,13 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
                 <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">
+                    <label className="block text-[11px] font-bold text-[#68746f] uppercase mb-1">
                       {isTe ? 'సంబంధిత పంట' : 'Target Crop'}
                     </label>
                     <select
                       value={newTargetCropId}
                       onChange={(e) => handleSellerCropChange(e.target.value)}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-900 outline-hidden"
+                      className="w-full px-3 py-2 bg-[#f6f5f2] border border-[#e4dfd3] rounded-xl text-xs font-bold text-[#1f2c27] outline-hidden"
                     >
                       {mockCrops.map((c) => (
                         <option key={c.id} value={c.id}>
@@ -2374,13 +2374,13 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">
+                    <label className="block text-[11px] font-bold text-[#68746f] uppercase mb-1">
                       {isTe ? 'సంబంధిత తెగులు' : 'Target Disease'}
                     </label>
                     <select
                       value={newTargetDiseaseId}
                       onChange={(e) => setNewTargetDiseaseId(e.target.value)}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-900 outline-hidden"
+                      className="w-full px-3 py-2 bg-[#f6f5f2] border border-[#e4dfd3] rounded-xl text-xs font-bold text-[#1f2c27] outline-hidden"
                     >
                       {mockDiseases
                         .filter((d) => d.cropId === newTargetCropId)
@@ -2393,7 +2393,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">
+                    <label className="block text-[11px] font-bold text-[#68746f] uppercase mb-1">
                       {isTe ? 'యూనిట్ ధర (₹)' : 'Price per Unit (₹)'}
                     </label>
                     <input
@@ -2401,39 +2401,39 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                       required
                       value={newPrice}
                       onChange={(e) => setNewPrice(Number(e.target.value))}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-900 outline-hidden"
+                      className="w-full px-3 py-2 bg-[#f6f5f2] border border-[#e4dfd3] rounded-xl text-xs font-bold text-[#1f2c27] outline-hidden"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">
+                    <label className="block text-[11px] font-bold text-[#68746f] uppercase mb-1">
                       {isTe ? 'నిల్వ పరిమాణం' : 'Stock Quantity'}
                     </label>
                     <input
                       type="number"
                       value={newStockQty}
                       onChange={(e) => setNewStockQty(Number(e.target.value))}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-900 outline-hidden"
+                      className="w-full px-3 py-2 bg-[#f6f5f2] border border-[#e4dfd3] rounded-xl text-xs font-bold text-[#1f2c27] outline-hidden"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">
+                  <label className="block text-[11px] font-bold text-[#68746f] uppercase mb-1">
                     {isTe ? 'వాడే మోతాదు / సూచనలు' : 'Dosage & Usage Instructions'}
                   </label>
                   <input
                     type="text"
                     value={newDosage}
                     onChange={(e) => setNewDosage(e.target.value)}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-900 outline-hidden"
+                    className="w-full px-3 py-2 bg-[#f6f5f2] border border-[#e4dfd3] rounded-xl text-xs font-semibold text-[#1f2c27] outline-hidden"
                   />
                 </div>
 
                 <div className="flex items-center justify-end gap-3 pt-2">
                   <button
                     type="submit"
-                    className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md transition-all flex items-center gap-2 cursor-pointer"
+                    className="px-6 py-2.5 rounded-xl bg-[#49a760] hover:bg-[#255946] text-white font-bold text-xs shadow-md transition-all flex items-center gap-2 cursor-pointer"
                   >
                     <PlusCircle className="w-4 h-4" />
                     <span>{isTe ? 'ఉత్పత్తిని జాబితా చేయండి' : 'Publish Fertilizer Product'}</span>
@@ -2443,30 +2443,30 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             </div>
 
             {/* MY INVENTORY LIST WITH TOGGLE STOCK */}
-            <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-slate-200 space-y-4">
+            <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-[#e4dfd3] space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-lg font-extrabold text-slate-900">
+                  <h3 className="text-lg font-extrabold text-[#1f2c27]">
                     {isTe ? 'మీరు ప్రచురించిన ఉత్పత్తుల జాబితా' : 'Your Listed Fertilizer Products'}
                   </h3>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[#68746f]">
                     {isTe ? 'మీరు జోడించిన ఎరువులు మరియు మందులు' : 'Manage stock availability and products you published'}
                   </p>
                 </div>
-                <span className="px-3 py-1 bg-emerald-100 text-emerald-800 text-xs font-bold rounded-full">
+                <span className="px-3 py-1 bg-[#e3f1e7] text-[#255946] text-xs font-bold rounded-full">
                   {mySellerProducts.length} {isTe ? 'ఉత్పత్తులు' : 'Products'}
                 </span>
               </div>
 
               {mySellerProducts.length === 0 ? (
-                <div className="p-8 text-center bg-slate-50 rounded-xl border border-dashed border-slate-200 space-y-2">
-                  <Store className="w-8 h-8 text-slate-400 mx-auto" />
-                  <p className="text-xs font-bold text-slate-700">
+                <div className="p-8 text-center bg-[#f6f5f2] rounded-xl border border-dashed border-[#e4dfd3] space-y-2">
+                  <Store className="w-8 h-8 text-[#8a948f] mx-auto" />
+                  <p className="text-xs font-bold text-[#255946]">
                     {isTe
                       ? 'మీరు ఇంకా ఏ ఉత్పత్తులను ప్రచురించలేదు'
                       : 'You have not listed any fertilizer products yet.'}
                   </p>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-[#68746f]">
                     {isTe
                       ? 'పై ఫారమ్‌ను ఉపయోగించి ఎరువులు లేదా రసాయనాలను జోడించండి.'
                       : 'Use the form above to add your first chemical or organic farm input.'}
@@ -2477,24 +2477,24 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                   {mySellerProducts.map((prod) => (
                     <div
                       key={prod.id}
-                      className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                      className="p-4 rounded-xl bg-[#f6f5f2] border border-[#e4dfd3] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                     >
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
-                          <span className="font-extrabold text-sm text-slate-900">
+                          <span className="font-extrabold text-sm text-[#1f2c27]">
                             {prod.productName}
                           </span>
                           <span
                             className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                               prod.isAvailable
-                                ? 'bg-emerald-100 text-emerald-800'
+                                ? 'bg-[#e3f1e7] text-[#255946]'
                                 : 'bg-rose-100 text-rose-800'
                             }`}
                           >
                             {prod.isAvailable ? 'In Stock' : 'Out of Stock'}
                           </span>
                         </div>
-                        <p className="text-xs text-slate-600">
+                        <p className="text-xs text-[#68746f]">
                           Price: <strong>₹{prod.pricePerUnit} / {prod.unit}</strong> • Qty:{' '}
                           <strong>{prod.stockQuantity}</strong> • Orders:{' '}
                           <strong>{prod.ordersReceivedCount || 0}</strong>
@@ -2508,7 +2508,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                           className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-colors ${
                             prod.isAvailable
                               ? 'bg-rose-50 text-rose-700 hover:bg-rose-100'
-                              : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                              : 'bg-[#eef6f0] text-[#255946] hover:bg-[#e3f1e7]'
                           }`}
                         >
                           {prod.isAvailable ? 'Mark Out of Stock' : 'Mark In Stock'}
@@ -2516,7 +2516,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
                         <button
                           onClick={() => onDeleteProduct(prod.id)}
-                          className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
+                          className="p-1.5 text-[#8a948f] hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -2528,13 +2528,13 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             </div>
 
             {/* ALL MARKETPLACE FERTILIZER PRODUCTS */}
-            <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-slate-200 space-y-4">
+            <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-[#e4dfd3] space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-lg font-extrabold text-slate-900">
+                  <h3 className="text-lg font-extrabold text-[#1f2c27]">
                     {isTe ? 'అందుబాటులో ఉన్న అన్ని ఎరువుల ఉత్పత్తులు' : 'All Agro Store Products & Fertilizers'}
                   </h3>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[#68746f]">
                     {isTe
                       ? 'రిజిస్టర్డ్ డీలర్లు మరియు విక్రేతలు జాబితా చేసిన ఉత్పత్తులు'
                       : 'All remedies and farm inputs listed across stores'}
@@ -2546,14 +2546,14 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               </div>
 
               {products.length === 0 ? (
-                <div className="p-8 text-center bg-slate-50 rounded-xl border border-dashed border-slate-200 space-y-2">
-                  <Package className="w-8 h-8 text-slate-400 mx-auto" />
-                  <p className="text-xs font-bold text-slate-700">
+                <div className="p-8 text-center bg-[#f6f5f2] rounded-xl border border-dashed border-[#e4dfd3] space-y-2">
+                  <Package className="w-8 h-8 text-[#8a948f] mx-auto" />
+                  <p className="text-xs font-bold text-[#255946]">
                     {isTe
                       ? 'ప్రస్తుతం మార్కెట్‌లో ఎరువుల ఉత్పత్తులేవీ లేవు'
                       : 'No fertilizer products published yet.'}
                   </p>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-[#68746f]">
                     {isTe
                       ? 'పై ఫారం ఉపయోగించి మొదటి ఉత్పత్తిని జోడించండి!'
                       : 'Publish the first farm input using the form above!'}
@@ -2571,8 +2571,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                         key={prod.id}
                         className={`p-5 rounded-2xl border transition-all flex flex-col justify-between space-y-3 ${
                           isMyProd
-                            ? 'bg-emerald-50/40 border-emerald-300'
-                            : 'bg-white border-slate-200 hover:border-emerald-300 hover:shadow-xs'
+                            ? 'bg-[#eef6f0] border-[#49a760]'
+                            : 'bg-white border-[#e4dfd3] hover:border-[#49a760] hover:shadow-xs'
                         }`}
                       >
                         <div className="space-y-2">
@@ -2580,49 +2580,49 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                             <span
                               className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
                                 prod.isAvailable
-                                  ? 'bg-emerald-100 text-emerald-800'
+                                  ? 'bg-[#e3f1e7] text-[#255946]'
                                   : 'bg-rose-100 text-rose-800'
                               }`}
                             >
                               {prod.isAvailable ? '✓ In Stock' : 'Out of Stock'}
                             </span>
                             {isMyProd && (
-                              <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-600 text-white">
+                              <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#49a760] text-white">
                                 {isTe ? 'మీ ఉత్పత్తి' : 'Your Listing'}
                               </span>
                             )}
                           </div>
 
                           <div>
-                            <h4 className="font-extrabold text-slate-900 text-sm">
+                            <h4 className="font-extrabold text-[#1f2c27] text-sm">
                               {prod.productName}
                             </h4>
                             {prod.chemicalComposition && (
-                              <p className="text-xs text-slate-500">{prod.chemicalComposition}</p>
+                              <p className="text-xs text-[#68746f]">{prod.chemicalComposition}</p>
                             )}
                           </div>
 
-                          <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-baseline justify-between">
-                            <span className="text-xs text-slate-500 font-medium">Rate:</span>
-                            <span className="text-sm font-black text-slate-900">
-                              ₹{prod.pricePerUnit} <span className="text-xs font-semibold text-slate-500">/ {prod.unit}</span>
+                          <div className="p-2.5 rounded-xl bg-[#f6f5f2] border border-[#e4dfd3] flex items-baseline justify-between">
+                            <span className="text-xs text-[#68746f] font-medium">Rate:</span>
+                            <span className="text-sm font-black text-[#1f2c27]">
+                              ₹{prod.pricePerUnit} <span className="text-xs font-semibold text-[#68746f]">/ {prod.unit}</span>
                             </span>
                           </div>
 
-                          <div className="pt-2 border-t border-slate-100 text-xs text-slate-600 space-y-0.5">
-                            <p className="font-bold text-slate-800 flex items-center gap-1.5">
-                              <Store className="w-3.5 h-3.5 text-emerald-700" />
+                          <div className="pt-2 border-t border-[#e4dfd3] text-xs text-[#68746f] space-y-0.5">
+                            <p className="font-bold text-[#255946] flex items-center gap-1.5">
+                              <Store className="w-3.5 h-3.5 text-[#255946]" />
                               {prod.shopName} ({prod.sellerName})
                             </p>
-                            <p className="text-emerald-800 font-semibold flex items-center gap-1.5">
-                              <PhoneCall className="w-3.5 h-3.5 text-emerald-700" />
+                            <p className="text-[#255946] font-semibold flex items-center gap-1.5">
+                              <PhoneCall className="w-3.5 h-3.5 text-[#255946]" />
                               {prod.contactPhone}
                             </p>
-                            <p className="text-slate-400 text-[11px]">📍 {prod.sellerLocation}</p>
+                            <p className="text-[#8a948f] text-[11px]">📍 {prod.sellerLocation}</p>
                           </div>
                         </div>
 
-                        <div className="pt-2 border-t border-slate-100">
+                        <div className="pt-2 border-t border-[#e4dfd3]">
                           {isMyProd ? (
                             <button
                               onClick={() => onDeleteProduct(prod.id)}
@@ -2634,7 +2634,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                           ) : (
                             <a
                               href={`tel:${prod.contactPhone}`}
-                              className="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all shadow-xs"
+                              className="w-full py-2 px-3 rounded-xl bg-[#49a760] hover:bg-[#255946] text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all shadow-xs"
                             >
                               <PhoneCall className="w-3.5 h-3.5" />
                               <span>{isTe ? 'డీలర్‌కు కాల్ చేయండి' : 'Call Store Dealer'}</span>
@@ -2655,32 +2655,32 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
            ========================================================================= */}
         {activeSection === 'settings' && (
           <div className="space-y-6 animate-fadeIn max-w-2xl">
-            <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-slate-200 space-y-6">
+            <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-[#e4dfd3] space-y-6">
               <div>
-                <h2 className="text-2xl font-bold text-slate-900">
+                <h2 className="text-2xl font-bold text-[#1f2c27]">
                   {isTe ? 'ఖాతా వివరాలు & సెట్టింగ్‌లు' : 'Account & Settings'}
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                <p className="text-xs sm:text-sm text-[#68746f] mt-1">
                   {isTe ? 'మీ ప్రొఫైల్ వివరాలు మరియు ఖాతా సమాచారం.' : 'Your profile details and platform information.'}
                 </p>
               </div>
 
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3 text-xs">
+              <div className="p-4 rounded-xl bg-[#f6f5f2] border border-[#e4dfd3] space-y-3 text-xs">
                 <div className="flex items-center justify-between">
-                  <span className="text-slate-500">{isTe ? 'ఖాతాదారు పేరు:' : 'Account Name:'}</span>
-                  <span className="font-extrabold text-slate-900">{currentUser?.name || 'Farmer Friend'}</span>
+                  <span className="text-[#68746f]">{isTe ? 'ఖాతాదారు పేరు:' : 'Account Name:'}</span>
+                  <span className="font-extrabold text-[#1f2c27]">{currentUser?.name || 'Farmer Friend'}</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-slate-500">{isTe ? 'నమోదైన ఫోన్:' : 'Registered Phone:'}</span>
-                  <span className="font-extrabold text-slate-900">{currentUser?.phone || '9848011222'}</span>
+                  <span className="text-[#68746f]">{isTe ? 'నమోదైన ఫోన్:' : 'Registered Phone:'}</span>
+                  <span className="font-extrabold text-[#1f2c27]">{currentUser?.phone || '9848011222'}</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-slate-500">{isTe ? 'ప్రాంతీయ జిల్లా:' : 'Selected District:'}</span>
-                  <span className="font-extrabold text-slate-900">{selectedDistrict}</span>
+                  <span className="text-[#68746f]">{isTe ? 'ప్రాంతీయ జిల్లా:' : 'Selected District:'}</span>
+                  <span className="font-extrabold text-[#1f2c27]">{selectedDistrict}</span>
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+              <div className="pt-4 border-t border-[#e4dfd3] flex items-center justify-between">
                 <button
                   onClick={onLogout}
                   className="px-4 py-2 rounded-xl bg-rose-50 text-rose-700 hover:bg-rose-100 font-bold text-xs transition-colors"
@@ -2690,7 +2690,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
                 <button
                   onClick={() => setActiveSection('overview')}
-                  className="px-4 py-2 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 font-bold text-xs transition-colors"
+                  className="px-4 py-2 rounded-xl bg-[#49a760] text-white hover:bg-[#255946] font-bold text-xs transition-colors"
                 >
                   {isTe ? 'డాష్‌బోర్డ్ హోమ్‌కు వెళ్ళండి' : 'Back to Dashboard'}
                 </button>

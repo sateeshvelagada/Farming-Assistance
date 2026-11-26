@@ -1,6 +1,10 @@
 import path from 'path';
 import fs from 'fs';
+import { fileURLToPath } from 'url';
 import mysql from 'mysql2/promise';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 export interface DbConfig {
   host: string;
@@ -17,7 +21,9 @@ let isConnected = false;
 let lastError: string | null = null;
 
 export function getDbConfig(): DbConfig {
-  const configPath = path.resolve(process.cwd(), 'server/mysql.config.json');
+  const localConfigPath = path.resolve(__dirname, 'mysql.config.json');
+  const rootConfigPath = path.resolve(process.cwd(), 'server/mysql.config.json');
+  const configPath = fs.existsSync(localConfigPath) ? localConfigPath : rootConfigPath;
   let config: Partial<DbConfig> = {};
   if (fs.existsSync(configPath)) {
     try {
@@ -154,7 +160,7 @@ export async function initTables(connection: mysql.PoolConnection) {
         name VARCHAR(255) NOT NULL,
         phone VARCHAR(20) NOT NULL UNIQUE,
         password_hash VARCHAR(255) NOT NULL,
-        user_role ENUM('farmer', 'buyer', 'seller') NOT NULL,
+        user_role ENUM('farmer', 'buyer', 'seller', 'admin') NOT NULL,
         district VARCHAR(100) NOT NULL,
         business_name VARCHAR(255) DEFAULT NULL,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -438,6 +444,8 @@ export async function updateBuyerRequirementStatus(id: string, status: 'active' 
   if (isConnected && pool) {
     try {
       await pool.query('UPDATE buyer_requirements SET status = ? WHERE id = ?', [status, id]);
+      const [rows]: any = await pool.query('SELECT * FROM buyer_requirements WHERE id = ? LIMIT 1', [id]);
+      if (rows && rows.length > 0) return rows[0] as BuyerRequirementRecord;
     } catch (e) {
       console.error('MySQL error in updateBuyerRequirementStatus:', e);
     }
@@ -514,11 +522,21 @@ export async function updateSellerProduct(id: string, updates: Partial<SellerPro
       for (const [key, val] of Object.entries(updates)) {
         if (key === 'id') continue;
         fields.push(`\`${key}\` = ?`);
-        values.push(Array.isArray(val) ? JSON.stringify(val) : val);
+        values.push(Array.isArray(val) ? JSON.stringify(val) : (typeof val === 'boolean' ? (val ? 1 : 0) : val));
       }
       values.push(id);
       if (fields.length > 0) {
         await pool.query(`UPDATE seller_products SET ${fields.join(', ')} WHERE id = ?`, values);
+      }
+      const [rows]: any = await pool.query('SELECT * FROM seller_products WHERE id = ? LIMIT 1', [id]);
+      if (rows && rows.length > 0) {
+        const r = rows[0];
+        return {
+          ...r,
+          target_crop_ids: typeof r.target_crop_ids === 'string' ? JSON.parse(r.target_crop_ids) : r.target_crop_ids,
+          target_disease_ids: typeof r.target_disease_ids === 'string' ? JSON.parse(r.target_disease_ids) : r.target_disease_ids,
+          is_available: Boolean(r.is_available),
+        };
       }
     } catch (e) {
       console.error('MySQL error in updateSellerProduct:', e);
@@ -583,6 +601,8 @@ export async function updateDealStatus(id: string, status: DealRecord['status'])
   if (isConnected && pool) {
     try {
       await pool.query('UPDATE sell_offer_deals SET status = ? WHERE id = ?', [status, id]);
+      const [rows]: any = await pool.query('SELECT * FROM sell_offer_deals WHERE id = ? LIMIT 1', [id]);
+      if (rows && rows.length > 0) return rows[0] as DealRecord;
     } catch (e) {
       console.error('MySQL error in updateDealStatus:', e);
     }
@@ -609,9 +629,11 @@ export async function clearAllBuyerRequirements(): Promise<void> {
 export async function deleteBuyerRequirement(id: string): Promise<boolean> {
   if (isConnected && pool) {
     try {
-      await pool.query('DELETE FROM buyer_requirements WHERE id = ?', [id]);
+      const [result]: any = await pool.query('DELETE FROM buyer_requirements WHERE id = ?', [id]);
+      return result && result.affectedRows > 0;
     } catch (e) {
       console.error('MySQL error in deleteBuyerRequirement:', e);
+      return false;
     }
   }
   const idx = store.buyerRequirements.findIndex((r) => r.id === id);
@@ -625,9 +647,11 @@ export async function deleteBuyerRequirement(id: string): Promise<boolean> {
 export async function deleteSellerProduct(id: string): Promise<boolean> {
   if (isConnected && pool) {
     try {
-      await pool.query('DELETE FROM seller_products WHERE id = ?', [id]);
+      const [result]: any = await pool.query('DELETE FROM seller_products WHERE id = ?', [id]);
+      return result && result.affectedRows > 0;
     } catch (e) {
       console.error('MySQL error in deleteSellerProduct:', e);
+      return false;
     }
   }
   const idx = store.sellerProducts.findIndex((p) => p.id === id);
@@ -694,6 +718,8 @@ export async function updateFarmerCropStatus(
   if (isConnected && pool) {
     try {
       await pool.query('UPDATE farmer_crop_listings SET status = ? WHERE id = ?', [status, id]);
+      const [rows]: any = await pool.query('SELECT * FROM farmer_crop_listings WHERE id = ? LIMIT 1', [id]);
+      if (rows && rows.length > 0) return rows[0] as FarmerCropListingRecord;
     } catch (e) {
       console.error('MySQL error in updateFarmerCropStatus:', e);
     }
@@ -709,9 +735,11 @@ export async function updateFarmerCropStatus(
 export async function deleteFarmerCropListing(id: string): Promise<boolean> {
   if (isConnected && pool) {
     try {
-      await pool.query('DELETE FROM farmer_crop_listings WHERE id = ?', [id]);
+      const [result]: any = await pool.query('DELETE FROM farmer_crop_listings WHERE id = ?', [id]);
+      return result && result.affectedRows > 0;
     } catch (e) {
       console.error('MySQL error in deleteFarmerCropListing:', e);
+      return false;
     }
   }
   const idx = store.farmerCrops.findIndex((c) => c.id === id);
@@ -796,6 +824,8 @@ export async function updateAdminCrop(
         values.push(id);
         await pool.query(`UPDATE admin_crops SET ${fields.join(', ')} WHERE id = ?`, values);
       }
+      const [rows]: any = await pool.query('SELECT * FROM admin_crops WHERE id = ? LIMIT 1', [id]);
+      if (rows && rows.length > 0) return rows[0] as AdminCropRecord;
     } catch (e) {
       console.error('MySQL error in updateAdminCrop:', e);
     }
@@ -811,9 +841,11 @@ export async function updateAdminCrop(
 export async function deleteAdminCrop(id: string): Promise<boolean> {
   if (isConnected && pool) {
     try {
-      await pool.query('DELETE FROM admin_crops WHERE id = ?', [id]);
+      const [result]: any = await pool.query('DELETE FROM admin_crops WHERE id = ?', [id]);
+      return result && result.affectedRows > 0;
     } catch (e) {
       console.error('MySQL error in deleteAdminCrop:', e);
+      return false;
     }
   }
   const idx = store.adminCrops.findIndex((c) => c.id === id);
@@ -827,9 +859,11 @@ export async function deleteAdminCrop(id: string): Promise<boolean> {
 export async function deleteDeal(id: string): Promise<boolean> {
   if (isConnected && pool) {
     try {
-      await pool.query('DELETE FROM sell_offer_deals WHERE id = ?', [id]);
+      const [result]: any = await pool.query('DELETE FROM sell_offer_deals WHERE id = ?', [id]);
+      return result && result.affectedRows > 0;
     } catch (e) {
       console.error('MySQL error in deleteDeal:', e);
+      return false;
     }
   }
   const idx = store.deals.findIndex((d) => d.id === id);
@@ -843,9 +877,11 @@ export async function deleteDeal(id: string): Promise<boolean> {
 export async function deleteUserRecord(id: string): Promise<boolean> {
   if (isConnected && pool) {
     try {
-      await pool.query('DELETE FROM users WHERE id = ?', [id]);
+      const [result]: any = await pool.query('DELETE FROM users WHERE id = ?', [id]);
+      return result && result.affectedRows > 0;
     } catch (e) {
       console.error('MySQL error in deleteUserRecord:', e);
+      return false;
     }
   }
   const idx = store.users.findIndex((u) => u.id === id);

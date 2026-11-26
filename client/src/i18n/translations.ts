@@ -1,3 +1,5 @@
+
+
 export const translations = {
   en: {
     // Brand & General

@@ -10,44 +10,44 @@ export const LanguageSelector: React.FC = () => {
     <div className="relative inline-block text-left">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-emerald-900 bg-emerald-50 hover:bg-emerald-100 rounded-lg border border-emerald-200 transition-colors"
+        className="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-semibold text-[#255946] bg-[#f6f5f2] hover:bg-[#ece9e0] rounded-lg border border-[#e4dfd3] transition-colors cursor-pointer"
         aria-expanded={isOpen}
       >
-        <Globe className="w-4 h-4 text-emerald-600" />
+        <Globe className="w-4 h-4 text-[#49a760]" />
         <span>{language === 'en' ? 'English' : 'తెలుగు'}</span>
-        <span className="text-xs text-emerald-500">▾</span>
+        <span className="text-xs text-[#68746f]">▾</span>
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-36 rounded-xl bg-white shadow-lg ring-1 ring-black/5 z-50 py-1 overflow-hidden border border-emerald-100">
+        <div className="absolute right-0 mt-2 w-36 rounded-xl bg-white shadow-lg ring-1 ring-black/5 z-50 py-1 overflow-hidden border border-[#e4dfd3]">
           <button
             onClick={() => {
               setLanguage('en');
               setIsOpen(false);
             }}
-            className={`w-full flex items-center justify-between px-4 py-2.5 text-sm text-left transition-colors ${
+            className={`w-full flex items-center justify-between px-4 py-2.5 text-sm text-left transition-colors cursor-pointer ${
               language === 'en'
-                ? 'bg-emerald-50 text-emerald-800 font-semibold'
-                : 'text-gray-700 hover:bg-gray-50'
+                ? 'bg-[#fdf5e2] text-[#255946] font-bold'
+                : 'text-[#1f2c27] hover:bg-[#f6f5f2]'
             }`}
           >
             <span>English</span>
-            {language === 'en' && <Check className="w-4 h-4 text-emerald-600" />}
+            {language === 'en' && <Check className="w-4 h-4 text-[#49a760]" />}
           </button>
-          
+
           <button
             onClick={() => {
               setLanguage('te');
               setIsOpen(false);
             }}
-            className={`w-full flex items-center justify-between px-4 py-2.5 text-sm text-left transition-colors ${
+            className={`w-full flex items-center justify-between px-4 py-2.5 text-sm text-left transition-colors cursor-pointer ${
               language === 'te'
-                ? 'bg-emerald-50 text-emerald-800 font-semibold'
-                : 'text-gray-700 hover:bg-gray-50'
+                ? 'bg-[#fdf5e2] text-[#255946] font-bold'
+                : 'text-[#1f2c27] hover:bg-[#f6f5f2]'
             }`}
           >
             <span>తెలుగు</span>
-            {language === 'te' && <Check className="w-4 h-4 text-emerald-600" />}
+            {language === 'te' && <Check className="w-4 h-4 text-[#49a760]" />}
           </button>
         </div>
       )}

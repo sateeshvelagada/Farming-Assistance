@@ -377,7 +377,7 @@ router.post('/buyer-requirements', async (req: Request, res: Response) => {
   }
 });
 
-router.patch('/buyer-requirements/:id/status', async (req: Request, res: Response) => {
+const handleUpdateRequirementStatus = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
     const { status } = req.body;
@@ -392,7 +392,11 @@ router.patch('/buyer-requirements/:id/status', async (req: Request, res: Respons
   } catch (err: any) {
     res.status(500).json({ success: false, error: err.message });
   }
-});
+};
+router.patch('/buyer-requirements/:id/status', handleUpdateRequirementStatus);
+router.put('/buyer-requirements/:id/status', handleUpdateRequirementStatus);
+router.patch('/buyer-requirements/:id', handleUpdateRequirementStatus);
+router.put('/buyer-requirements/:id', handleUpdateRequirementStatus);
 
 router.delete('/buyer-requirements/:id', async (req: Request, res: Response) => {
   try {
@@ -474,7 +478,7 @@ router.post('/seller-products', async (req: Request, res: Response) => {
   }
 });
 
-router.patch('/seller-products/:id', async (req: Request, res: Response) => {
+const handleUpdateSellerProduct = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
     const updated = await updateSellerProduct(id, req.body);
@@ -485,7 +489,9 @@ router.patch('/seller-products/:id', async (req: Request, res: Response) => {
   } catch (err: any) {
     res.status(500).json({ success: false, error: err.message });
   }
-});
+};
+router.patch('/seller-products/:id', handleUpdateSellerProduct);
+router.put('/seller-products/:id', handleUpdateSellerProduct);
 
 router.delete('/seller-products/:id', async (req: Request, res: Response) => {
   try {
@@ -558,7 +564,7 @@ router.post('/deals', async (req: Request, res: Response) => {
   }
 });
 
-router.patch('/deals/:id/status', async (req: Request, res: Response) => {
+const handleUpdateDealStatus = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
     const { status } = req.body;
@@ -574,7 +580,11 @@ router.patch('/deals/:id/status', async (req: Request, res: Response) => {
   } catch (err: any) {
     res.status(500).json({ success: false, error: err.message });
   }
-});
+};
+router.patch('/deals/:id/status', handleUpdateDealStatus);
+router.put('/deals/:id/status', handleUpdateDealStatus);
+router.patch('/deals/:id', handleUpdateDealStatus);
+router.put('/deals/:id', handleUpdateDealStatus);
 
 router.delete('/deals/:id', async (req: Request, res: Response) => {
   try {
@@ -647,7 +657,7 @@ router.post('/farmer-crops', async (req: Request, res: Response) => {
   }
 });
 
-router.patch('/farmer-crops/:id/status', async (req: Request, res: Response) => {
+const handleUpdateFarmerCropStatus = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
     const { status } = req.body;
@@ -663,7 +673,11 @@ router.patch('/farmer-crops/:id/status', async (req: Request, res: Response) => 
   } catch (err: any) {
     res.status(500).json({ success: false, error: err.message });
   }
-});
+};
+router.patch('/farmer-crops/:id/status', handleUpdateFarmerCropStatus);
+router.put('/farmer-crops/:id/status', handleUpdateFarmerCropStatus);
+router.patch('/farmer-crops/:id', handleUpdateFarmerCropStatus);
+router.put('/farmer-crops/:id', handleUpdateFarmerCropStatus);
 
 router.delete('/farmer-crops/:id', async (req: Request, res: Response) => {
   try {

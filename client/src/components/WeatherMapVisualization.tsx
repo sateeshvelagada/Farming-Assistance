@@ -70,12 +70,12 @@ export const WeatherMapVisualization: React.FC<WeatherMapVisualizationProps> = (
       if (w.rainfallChance >= 70) return { bg: '#1d4ed8', border: '#1e40af', text: '#ffffff', badge: 'bg-blue-700 text-white' };
       if (w.rainfallChance >= 50) return { bg: '#2563eb', border: '#1d4ed8', text: '#ffffff', badge: 'bg-blue-600 text-white' };
       if (w.rainfallChance >= 30) return { bg: '#38bdf8', border: '#0284c7', text: '#0c4a6e', badge: 'bg-sky-400 text-sky-950' };
-      return { bg: '#10b981', border: '#059669', text: '#ffffff', badge: 'bg-emerald-600 text-white' };
+      return { bg: '#10b981', border: '#059669', text: '#ffffff', badge: 'bg-[#49a760] text-white' };
     } else {
       if (w.temperature >= 35) return { bg: '#dc2626', border: '#991b1b', text: '#ffffff', badge: 'bg-red-600 text-white' };
       if (w.temperature >= 33) return { bg: '#f97316', border: '#c2410c', text: '#ffffff', badge: 'bg-orange-500 text-white' };
       if (w.temperature >= 31) return { bg: '#eab308', border: '#a16207', text: '#713f12', badge: 'bg-amber-400 text-amber-950' };
-      return { bg: '#10b981', border: '#059669', text: '#ffffff', badge: 'bg-emerald-600 text-white' };
+      return { bg: '#10b981', border: '#059669', text: '#ffffff', badge: 'bg-[#49a760] text-white' };
     }
   };
 
@@ -105,8 +105,8 @@ export const WeatherMapVisualization: React.FC<WeatherMapVisualizationProps> = (
       labelTe: 'మందుల పిచికారీకి అనుకూలం',
       descEn: 'Clear conditions and calm winds ensure maximum absorption.',
       descTe: 'శాంతమైన గాలి మరియు పొడి వాతావరణం. మందులు బాగా పనిచేస్తాయి.',
-      color: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-      icon: <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />,
+      color: 'bg-[#eef6f0] text-[#255946] border-[#c8decb]',
+      icon: <ShieldCheck className="w-4 h-4 text-[#49a760] shrink-0" />,
     };
   };
 
@@ -115,19 +115,19 @@ export const WeatherMapVisualization: React.FC<WeatherMapVisualizationProps> = (
   return (
     <div className="space-y-4 pt-1">
       {/* Top Controls: Layer Switch & Region Pills */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/90 p-2.5 sm:p-3 rounded-xl border border-slate-200/80">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#f6f5f2] p-2.5 sm:p-3 rounded-xl border border-[#e4dfd3]">
         {/* Layer Selector */}
         <div className="flex items-center gap-1.5 flex-wrap">
-          <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider hidden sm:inline mr-1">
+          <span className="text-[11px] font-bold text-[#68746f] uppercase tracking-wider hidden sm:inline mr-1">
             {isTe ? 'పటం లేయర్:' : 'Map Layer:'}
           </span>
-          <div className="flex items-center bg-white p-0.5 rounded-lg border border-slate-200 shadow-2xs">
+          <div className="flex items-center bg-white p-0.5 rounded-lg border border-[#e4dfd3] shadow-2xs">
             <button
               onClick={() => setActiveLayer('rain')}
               className={`px-2.5 sm:px-3 py-1 rounded-md text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                 activeLayer === 'rain'
                   ? 'bg-blue-600 text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  : 'text-[#68746f] hover:text-[#1f2c27]'
               }`}
             >
               <CloudRain className="w-3.5 h-3.5" />
@@ -138,7 +138,7 @@ export const WeatherMapVisualization: React.FC<WeatherMapVisualizationProps> = (
               className={`px-2.5 sm:px-3 py-1 rounded-md text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                 activeLayer === 'temp'
                   ? 'bg-orange-600 text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  : 'text-[#68746f] hover:text-[#1f2c27]'
               }`}
             >
               <Thermometer className="w-3.5 h-3.5" />
@@ -160,8 +160,8 @@ export const WeatherMapVisualization: React.FC<WeatherMapVisualizationProps> = (
               onClick={() => setSelectedRegionFilter(reg.id)}
               className={`px-2.5 py-1 rounded-lg font-bold text-[11px] whitespace-nowrap transition-all cursor-pointer ${
                 selectedRegionFilter === reg.id
-                  ? 'bg-slate-900 text-white'
-                  : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                  ? 'bg-[#173a2d] text-white'
+                  : 'bg-white text-[#68746f] border border-[#e4dfd3] hover:bg-[#ece9e0]'
               }`}
             >
               {isTe ? reg.te : reg.en}
@@ -173,29 +173,29 @@ export const WeatherMapVisualization: React.FC<WeatherMapVisualizationProps> = (
       {/* Main Grid: Interactive Map (Left) & Hyper-Local Forecast (Right) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Interactive Map Visualizer Canvas (7 cols on lg) */}
-        <div className="lg:col-span-7 bg-slate-900 rounded-2xl p-4 text-white relative overflow-hidden border border-slate-800 shadow-inner flex flex-col justify-between">
+        <div className="lg:col-span-7 bg-[#173a2d] rounded-2xl p-4 text-white relative overflow-hidden border border-[#2d6651] shadow-inner flex flex-col justify-between">
           {/* Map Header Overlay */}
           <div className="flex items-center justify-between z-10 mb-2">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+              <span className="w-2 h-2 rounded-full bg-[#f7c35f] animate-ping" />
               <span className="text-xs font-bold tracking-wide text-slate-300">
                 {isTe ? 'ప్రాంతాన్ని ఎంచుకోండి' : 'Interactive Agro-Climatic Map'}
               </span>
             </div>
 
             {/* Scale Indicator */}
-            <div className="flex items-center gap-1.5 text-[10px] text-slate-400 bg-slate-800/80 px-2 py-0.5 rounded-md border border-slate-700">
+            <div className="flex items-center gap-1.5 text-[10px] text-[#8a948f] bg-[#255946]/80 px-2 py-0.5 rounded-md border border-[#2d6651]">
               <span>{activeLayer === 'rain' ? 'Rain Chance:' : 'Temp:'}</span>
               {activeLayer === 'rain' ? (
                 <div className="flex items-center gap-1">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500" title="<30%" />
+                  <span className="w-2 h-2 rounded-full bg-[#49a760]" title="<30%" />
                   <span className="w-2 h-2 rounded-full bg-sky-400" title="30-50%" />
                   <span className="w-2 h-2 rounded-full bg-blue-600" title="50-70%" />
                   <span className="w-2 h-2 rounded-full bg-blue-800" title=">70%" />
                 </div>
               ) : (
                 <div className="flex items-center gap-1">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500" title="<31°C" />
+                  <span className="w-2 h-2 rounded-full bg-[#49a760]" title="<31°C" />
                   <span className="w-2 h-2 rounded-full bg-amber-400" title="31-33°C" />
                   <span className="w-2 h-2 rounded-full bg-orange-500" title="34-35°C" />
                   <span className="w-2 h-2 rounded-full bg-red-600" title=">35°C" />
@@ -387,38 +387,38 @@ export const WeatherMapVisualization: React.FC<WeatherMapVisualizationProps> = (
           </div>
 
           {/* Map Footer Tip */}
-          <div className="mt-2 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+          <div className="mt-2 pt-2 border-t border-[#2d6651] flex items-center justify-between text-[11px] text-[#8a948f]">
             <span className="flex items-center gap-1.5 text-slate-300 font-medium">
-              <MapPin className="w-3.5 h-3.5 text-emerald-400" />
+              <MapPin className="w-3.5 h-3.5 text-[#f7c35f]" />
               <span>
                 {isTe
                   ? 'జిల్లాను మార్చడానికి పటంపై ఉన్న జిల్లాను తాకండి'
                   : 'Click on any district node to load hyper-local forecast'}
               </span>
             </span>
-            <span className="font-bold text-emerald-400 hidden sm:inline">
+            <span className="font-bold text-[#f7c35f] hidden sm:inline">
               {selectedDistrict} Selected
             </span>
           </div>
         </div>
 
         {/* Hyper-Local Forecast & Agronomy Advisory (5 cols on lg) */}
-        <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs flex flex-col justify-between space-y-4">
+        <div className="lg:col-span-5 bg-white rounded-2xl border border-[#e4dfd3] p-4 sm:p-5 shadow-xs flex flex-col justify-between space-y-4">
           {/* Selected District Header */}
-          <div className="border-b border-slate-100 pb-3">
+          <div className="border-b border-[#e4dfd3] pb-3">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 font-extrabold text-sm">
+                <div className="w-8 h-8 rounded-lg bg-[#eef6f0] text-[#255946] flex items-center justify-center shrink-0 font-extrabold text-sm">
                   <MapPin className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-black text-slate-900 flex items-center gap-1.5">
+                  <h4 className="text-sm font-black text-[#1f2c27] flex items-center gap-1.5">
                     <span>{selectedDistrict}</span>
-                    <span className="text-[10px] font-bold px-2 py-0.2 rounded-full bg-slate-100 text-slate-600">
+                    <span className="text-[10px] font-bold px-2 py-0.2 rounded-full bg-[#ece9e0] text-[#68746f]">
                       {MAP_DISTRICT_POINTS.find((p) => p.id === selectedDistrict)?.region || 'AP / Telangana'}
                     </span>
                   </h4>
-                  <p className="text-[11px] text-slate-500 font-medium">
+                  <p className="text-[11px] text-[#68746f] font-medium">
                     {isTe
                       ? `హైపర్-లోకల్ వ్యవసాయ వాతావరణ సమాచారం`
                       : `Hyper-Local Farm Weather Station`}
@@ -427,38 +427,38 @@ export const WeatherMapVisualization: React.FC<WeatherMapVisualizationProps> = (
               </div>
 
               <div className="text-right">
-                <span className="text-xl font-black text-slate-900 block leading-none">
+                <span className="text-xl font-black text-[#1f2c27] block leading-none">
                   {currentWeather.temperature}°C
                 </span>
-                <span className="text-[10px] text-slate-500 font-medium">
+                <span className="text-[10px] text-[#68746f] font-medium">
                   {currentWeather.condition}
                 </span>
               </div>
             </div>
 
             {/* Quick Metrics Bar */}
-            <div className="grid grid-cols-3 gap-2 mt-3 pt-2.5 border-t border-slate-100 text-center">
-              <div className="p-1.5 rounded-lg bg-slate-50">
-                <span className="text-[9px] uppercase font-bold text-slate-500 block">
+            <div className="grid grid-cols-3 gap-2 mt-3 pt-2.5 border-t border-[#e4dfd3] text-center">
+              <div className="p-1.5 rounded-lg bg-[#f6f5f2]">
+                <span className="text-[9px] uppercase font-bold text-[#68746f] block">
                   {isTe ? 'వర్ష సూచన' : 'Rain Prob'}
                 </span>
                 <span className="text-xs font-black text-blue-700">
                   {currentWeather.rainfallChance}%
                 </span>
               </div>
-              <div className="p-1.5 rounded-lg bg-slate-50">
-                <span className="text-[9px] uppercase font-bold text-slate-500 block">
+              <div className="p-1.5 rounded-lg bg-[#f6f5f2]">
+                <span className="text-[9px] uppercase font-bold text-[#68746f] block">
                   {isTe ? 'తేమ' : 'Humidity'}
                 </span>
                 <span className="text-xs font-black text-teal-700">
                   {currentWeather.humidity}%
                 </span>
               </div>
-              <div className="p-1.5 rounded-lg bg-slate-50">
-                <span className="text-[9px] uppercase font-bold text-slate-500 block">
+              <div className="p-1.5 rounded-lg bg-[#f6f5f2]">
+                <span className="text-[9px] uppercase font-bold text-[#68746f] block">
                   {isTe ? 'గాలి వేగం' : 'Wind Speed'}
                 </span>
-                <span className="text-xs font-black text-slate-700">
+                <span className="text-xs font-black text-[#255946]">
                   {currentWeather.windSpeedKmH} km/h
                 </span>
               </div>
@@ -480,19 +480,19 @@ export const WeatherMapVisualization: React.FC<WeatherMapVisualizationProps> = (
 
           {/* Forecast Tabs: Hourly vs 5-Day */}
           <div className="space-y-2.5">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-1.5">
-              <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5 text-emerald-600" />
+            <div className="flex items-center justify-between border-b border-[#e4dfd3] pb-1.5">
+              <span className="text-xs font-bold text-[#1f2c27] flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5 text-[#49a760]" />
                 <span>{isTe ? 'వాతావరణ అంచనా' : 'Forecast Timeline'}</span>
               </span>
 
-              <div className="flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg text-xs">
+              <div className="flex items-center gap-1 bg-[#ece9e0] p-0.5 rounded-lg text-xs">
                 <button
                   onClick={() => setForecastTab('hourly')}
                   className={`px-2.5 py-0.5 rounded-md text-[11px] font-bold transition-all cursor-pointer ${
                     forecastTab === 'hourly'
-                      ? 'bg-white text-slate-900 shadow-2xs'
-                      : 'text-slate-500 hover:text-slate-800'
+                      ? 'bg-white text-[#1f2c27] shadow-2xs'
+                      : 'text-[#68746f] hover:text-[#255946]'
                   }`}
                 >
                   {isTe ? '24 గంటలు' : '24 Hours'}
@@ -501,8 +501,8 @@ export const WeatherMapVisualization: React.FC<WeatherMapVisualizationProps> = (
                   onClick={() => setForecastTab('5day')}
                   className={`px-2.5 py-0.5 rounded-md text-[11px] font-bold transition-all cursor-pointer ${
                     forecastTab === '5day'
-                      ? 'bg-white text-slate-900 shadow-2xs'
-                      : 'text-slate-500 hover:text-slate-800'
+                      ? 'bg-white text-[#1f2c27] shadow-2xs'
+                      : 'text-[#68746f] hover:text-[#255946]'
                   }`}
                 >
                   {isTe ? '5 రోజులు' : '5 Days'}
@@ -518,14 +518,14 @@ export const WeatherMapVisualization: React.FC<WeatherMapVisualizationProps> = (
                     key={idx}
                     className={`shrink-0 w-16 p-2 rounded-xl text-center space-y-1 border ${
                       idx === 0
-                        ? 'bg-emerald-50/70 border-emerald-200'
-                        : 'bg-slate-50 border-slate-150'
+                        ? 'bg-[#eef6f0] border-[#c8decb]'
+                        : 'bg-[#f6f5f2] border-[#e4dfd3]'
                     }`}
                   >
-                    <span className="text-[10px] font-bold text-slate-600 block">
+                    <span className="text-[10px] font-bold text-[#68746f] block">
                       {hr.time}
                     </span>
-                    <span className="text-xs font-black text-slate-900 block">
+                    <span className="text-xs font-black text-[#1f2c27] block">
                       {hr.temp}°C
                     </span>
                     <div className="flex items-center justify-center gap-0.5 text-[10px] font-bold text-blue-600">
@@ -543,25 +543,25 @@ export const WeatherMapVisualization: React.FC<WeatherMapVisualizationProps> = (
                 {fiveDayForecast.map((day, idx) => (
                   <div
                     key={idx}
-                    className="p-2 rounded-xl bg-slate-50 hover:bg-emerald-50/40 border border-slate-150 transition-colors text-xs space-y-1"
+                    className="p-2 rounded-xl bg-[#f6f5f2] hover:bg-[#eef6f0] border border-[#e4dfd3] transition-colors text-xs space-y-1"
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-1.5">
-                        <span className="font-extrabold text-slate-900 text-xs">
+                        <span className="font-extrabold text-[#1f2c27] text-xs">
                           {isTe ? day.dayNameTe : day.dayNameEn}
                         </span>
-                        <span className="text-[10px] text-slate-600">({day.condition})</span>
+                        <span className="text-[10px] text-[#68746f]">({day.condition})</span>
                       </div>
 
                       <div className="flex items-center gap-2">
-                        <span className="text-[11px] font-extrabold text-slate-900">
+                        <span className="text-[11px] font-extrabold text-[#1f2c27]">
                           {day.tempMax}° / {day.tempMin}°
                         </span>
                         <span
                           className={`text-[10px] font-bold px-1.5 py-0.2 rounded-md ${
                             day.rainChance >= 50
                               ? 'bg-blue-100 text-blue-800'
-                              : 'bg-slate-200 text-slate-700'
+                              : 'bg-slate-200 text-[#255946]'
                           }`}
                         >
                           {day.rainChance}% Rain
@@ -569,7 +569,7 @@ export const WeatherMapVisualization: React.FC<WeatherMapVisualizationProps> = (
                       </div>
                     </div>
 
-                    <p className="text-[10px] text-slate-600 leading-tight">
+                    <p className="text-[10px] text-[#68746f] leading-tight">
                       🌱 {isTe ? day.farmingSuitabilityTe : day.farmingSuitabilityEn}
                     </p>
                   </div>
@@ -579,12 +579,12 @@ export const WeatherMapVisualization: React.FC<WeatherMapVisualizationProps> = (
           </div>
 
           {/* Set as Active District CTA */}
-          <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
-            <span className="text-[11px] text-slate-600 font-medium">
+          <div className="pt-2 border-t border-[#e4dfd3] flex items-center justify-between text-xs">
+            <span className="text-[11px] text-[#68746f] font-medium">
               {isTe ? 'సాగు దశలు ఈ జిల్లాకు లింక్ అయ్యాయి' : 'Farming steps synced to this location'}
             </span>
-            <div className="flex items-center gap-1 text-[11px] font-bold text-emerald-800">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+            <div className="flex items-center gap-1 text-[11px] font-bold text-[#255946]">
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#49a760]" />
               <span>{isTe ? 'యాక్టివ్' : 'Active'}</span>
             </div>
           </div>

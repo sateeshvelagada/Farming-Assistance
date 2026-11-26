@@ -26,9 +26,22 @@ export function AppContent() {
   // Dynamic shared application state synced strictly with backend / MySQL database
   const [requirements, setRequirements] = useState<BuyerRequirement[]>([]);
   const [products, setProducts] = useState<FertilizerProduct[]>([]);
-  const [activeFarmingCrops, setActiveFarmingCrops] = useState<ActiveFarmingCrop[]>([]);
+  const [activeFarmingCrops, setActiveFarmingCrops] = useState<ActiveFarmingCrop[]>(() => {
+    try {
+      const saved = localStorage.getItem('rythu_active_crops');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
   const [deals, setDeals] = useState<SellOfferDeal[]>([]);
   const [farmerCrops, setFarmerCrops] = useState<FarmerCropListing[]>([]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('rythu_active_crops', JSON.stringify(activeFarmingCrops));
+    } catch {}
+  }, [activeFarmingCrops]);
 
   // Fetch initial dynamic data directly from backend database API
   useEffect(() => {
@@ -291,6 +304,15 @@ export function AppContent() {
     setDeals((prev) =>
       prev.map((d) => (d.id === dealId ? { ...d, status } : d))
     );
+    const authHeaders: Record<string, string> = { 'Content-Type': 'application/json' };
+    if (currentUser?.token) {
+      authHeaders['Authorization'] = `Bearer ${currentUser.token}`;
+    }
+    fetch(`/api/deals/${dealId}/status`, {
+      method: 'PATCH',
+      headers: authHeaders,
+      body: JSON.stringify({ status }),
+    }).catch(() => {});
   };
 
   // Buyer requirement handlers
@@ -332,6 +354,15 @@ export function AppContent() {
     setRequirements((prev) =>
       prev.map((r) => (r.id === updated.id ? updated : r))
     );
+    const authHeaders: Record<string, string> = { 'Content-Type': 'application/json' };
+    if (currentUser?.token) {
+      authHeaders['Authorization'] = `Bearer ${currentUser.token}`;
+    }
+    fetch(`/api/buyer-requirements/${updated.id}/status`, {
+      method: 'PATCH',
+      headers: authHeaders,
+      body: JSON.stringify({ status: updated.status }),
+    }).catch(() => {});
   };
 
   const handleDeleteRequirement = (id: string) => {
@@ -452,7 +483,7 @@ export function AppContent() {
   };
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-hidden flex flex-col font-sans text-slate-800 bg-slate-50 antialiased selection:bg-emerald-500 selection:text-white">
+    <div className="min-h-screen w-full max-w-full overflow-x-hidden flex flex-col font-sans text-[#1f2c27] bg-[#f6f5f2] antialiased selection:bg-[#f7c35f] selection:text-[#1f2c27]">
       
       {/* GLOBAL NAVBAR */}
       <Navbar
